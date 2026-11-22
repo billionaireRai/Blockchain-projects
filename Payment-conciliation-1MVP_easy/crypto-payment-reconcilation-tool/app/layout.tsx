@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Providers from "./provider";
 import NavigationBar from "@/components/Navigation";
+import { EasyTopScroll } from "@/components/Easyscrollprovider"
 import UnAuthorize from "@/components/UnAuthorizeWrapper";
 import Rainbowprovider from "@/components/Rainbow";
 import { Rubik } from "next/font/google";
@@ -22,23 +23,27 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${rubik.variable} h-full antialiased`} // tailwind approach for "font-rubik",
-    >
+   <html
+     lang="en"
+     suppressHydrationWarning
+     className={`${rubik.variable} h-full antialiased`} // tailwind approach for "font-rubik",
+   >
     <body className="h-full flex flex-col rounded-lg">
        <Providers>
+        {/* <UnAuthorize> */}
          <Modalprovider/>
          <Smoothscroller/>
          <Rainbowprovider>
-           <div id="scrollsec" className="relative flex flex-col h-fit overflow-y-auto overflow-x-hidden rounded-lg">
+          <EasyTopScroll>
             <NavigationBar />
-            <main className="mt-24">{children}</main>
-           </div>
+            <main className="mt-24">
+              {children}
+            </main>
+          </EasyTopScroll>
          </Rainbowprovider>
+        {/* </UnAuthorize> */}
        </Providers>
     </body>
-    </html>
+   </html>
   );
 }

@@ -251,7 +251,7 @@ export function Modalprovider() { // Modaldata:ModalDataType
        </div>
      </div>
       </Modal>
-      <LogoutModal LogoutTrigger={handleLogoutTrigger} />
+      <LogoutModal />
     </>
     )
 }

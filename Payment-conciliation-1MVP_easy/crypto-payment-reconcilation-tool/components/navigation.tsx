@@ -191,12 +191,12 @@ if (pathNotAllowed.some((p) =>  currentpath.startsWith(p))) return null ;
       {openOptions && (
        <motion.div
          ref={optionRef}
-         initial={{ opacity: 0, scale: 0.85, y: 12 }}
-         animate={{ opacity: 1, scale: 1, y: -10 }}
-         exit={{ opacity: 0, scale: 0.9, y: -4, x: -4 }}
-         transition={{ type: "spring", stiffness: 100, damping: 8, mass: 0.5 }}
+         initial={{ opacity: 0, scale: 0.85, y: -8 }}
+         animate={{ opacity: 1, scale: 1, y: 0 }}
+         exit={{ opacity: 0, scale: 0.9, y: -5 }}
+         transition={{ type: "spring", stiffness: 350, damping: 22, mass: 0.6 }}
          style={{ transformOrigin: 'top right', willChange: 'transform, opacity' }}
-         className="absolute bg-white dark:bg-black top-20 right-0 font-rubik w-fit max-w-3/4 p-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1 shadow-lg rounded-xl"
+         className="absolute bg-white dark:bg-black top-18 right-0 font-rubik w-fit max-w-3/4 p-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1 shadow-lg rounded-xl"
        >
         {navItems.map((nav,index) => (
          <Link href={`/dashboard/${activeWorkspaceId}/${nav.urlRoute || ''}`} key={index} className="rounded-xl cursor-pointer border border-white hover:border-zinc-400 hover:bg-zinc-100 ring-0 hover:ring-3 hover:ring-zinc-600/10 flex items-center justify-start gap-1 p-2 transition-colors duration-300">

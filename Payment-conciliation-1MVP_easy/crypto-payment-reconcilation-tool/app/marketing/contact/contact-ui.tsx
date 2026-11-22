@@ -1,10 +1,14 @@
 'use client'
 
+import Image from "next/image";
+import z from "zod";
 import React,{ useState } from "react";
+import { useForm } from "react-hook-form";
 import { scrollTo } from "@/lib/autoscroll.utils";
-import { useForm } from 'react-hook-form';
 import { ArrowUpRight, MessageSquare, BriefcaseBusiness, Handshake, Lightbulb, Mail, Send, Sparkles, Clock3, ShieldCheck, Code2, ChevronDown, ArrowRightCircleIcon, MessagesSquareIcon } from "lucide-react";
 import Optioncard,{ OptionType } from "@/components/optioncard";
+import { emailRegex } from "@/lib/regex.utils";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 
 const opportunities = [
@@ -49,12 +53,50 @@ const inquiryOptions = [
   },
 ];
 
+const questions = [
+  {
+    question: "Can I reach out for professional work?",
+    answer:
+      "Absolutely. Share your project requirements, goals, and relevant context. We can discuss potential opportunities and whether there's a good fit.",
+  },
+  {
+    question: "Can I suggest a feature or improvement for Paylume?",
+    answer:
+      "Definitely. Product feedback, feature ideas, and suggestions are welcome. They help identify opportunities to improve the Paylume experience.",
+  },
+  {
+    question: "Can I discuss a business partnership or integration?",
+    answer:
+      "Yes. Use the inquiry form and select Business & Partnerships. Include a brief overview of your organization and the opportunity you're exploring.",
+  },
+  {
+    question: "What should I include in my message?",
+    answer:
+      "Introduce yourself, explain the purpose of your inquiry, and include any relevant links, requirements, or project details that would help provide context.",
+  }
+]
+
 export function Contact() {
-const { register , handleSubmit , formState:{ errors , isSubmitting } } = useForm() ;
-const [selectedInquiry, setSelectedInquiry] = useState<OptionType>({
-    value: "other",
-    label: "Something Else",
-});
+
+  // using ZOD validation on form feilds...
+  const FormDataType = z.object({
+    Name:z.string().toLowerCase().min(8).nonempty("Essential for secondary identification !"),
+    Email:z.string().nonempty("Email is required for notifications !").regex(new RegExp(emailRegex)),
+    Subject:z.string().toLowerCase().min(15).max((50)).nonempty("Essential as reason to reach out !"),
+    Message:z.string().min(20).nonempty("Message works as description for above subject !")
+  })
+  const { register , handleSubmit , formState:{ errors , isSubmitting } } = useForm({ resolver:zodResolver(FormDataType) }) ;
+  const [selectedInquiry, setSelectedInquiry] = useState<OptionType>({
+      value: "other",
+      label: "Something Else",
+  });
+
+
+  // function for hanlding form submition...
+  function FormSubmit(data:z.infer<typeof FormDataType>) {
+    console.log(data);
+    // Hey ! I'm Amritansh speaking from Genosis an Ethereum based infrastucture & protocal system building tech company. 
+  }
 
   return (
     <main className="relative overflow-hidden bg-white text-zinc-950">
@@ -247,29 +289,27 @@ const [selectedInquiry, setSelectedInquiry] = useState<OptionType>({
                 discuss.
               </p>
             </div>
-            <form
-              action="/api/contact"
-              method="POST"
-              className="mt-9 space-y-6"
-            >
+            <form onSubmit={handleSubmit(FormSubmit)} className="mt-9 space-y-6" >
               <div className="grid gap-5 sm:grid-cols-2">
-
                 <div>
                   <label
                     htmlFor="name"
                     className="mb-2.5 block text-sm font-semibold text-zinc-700"
                   >
-                    Your name <span className="text-red-500">*</span>
+                    name <span className="text-red-500">*</span>
                   </label>
                   <input
-                    id="name"
-                    name="name"
                     type="text"
-                    placeholder="John Doe"
-                    autoComplete="name"
-                    required
+                    placeholder="Your Name"
+                    {...register('Name')}
                     className="w-full rounded-xl border border-zinc-200 bg-zinc-50/50 px-4 py-3.5 text-sm outline-none transition-all placeholder:text-zinc-400 hover:border-zinc-300 focus:border-zinc-950 focus:bg-white focus:ring-3 focus:ring-zinc-900/10"
                   />
+                  {errors.Name && (
+                  <p className="text-red-500 text-xs p-1 flex items-center">
+                    <Image src='/images/warning.png' width={20} height={20} alt="warning"/>
+                    <span className="ml-2">{errors.Name.message}</span>
+                  </p>
+                  )}
                 </div>
 
                 <div>
@@ -280,14 +320,17 @@ const [selectedInquiry, setSelectedInquiry] = useState<OptionType>({
                     Email address <span className="text-red-500">*</span>
                   </label>
                   <input
-                    id="email"
-                    name="email"
                     type="email"
                     placeholder="john@example.com"
-                    autoComplete="email"
-                    required
+                    {...register('Email')}
                     className="w-full rounded-xl border border-zinc-200 bg-zinc-50/50 px-4 py-3.5 text-sm outline-none transition-all placeholder:text-zinc-400 hover:border-zinc-300 focus:border-zinc-950 focus:bg-white focus:ring-3 focus:ring-zinc-900/10"
                   />
+                  {errors.Email && (
+                  <p className="text-red-500 text-xs p-1 flex items-center">
+                    <Image src='/images/warning.png' width={20} height={20} alt="warning"/>
+                    <span className="ml-2">{errors.Email?.message}</span>
+                  </p>
+                  )}
                 </div>
               <div className="p-2 w-full">
                 <label
@@ -297,10 +340,7 @@ const [selectedInquiry, setSelectedInquiry] = useState<OptionType>({
                   What would you like to discuss?
                   <span className="ml-1 text-red-500">*</span>
                 </label>
-                  <Optioncard
-                    options={inquiryOptions}
-                    selectedValue={selectedInquiry}
-                    onChange={(option: OptionType) =>  setSelectedInquiry(option) }
+                  <Optioncard options={inquiryOptions} selectedValue={selectedInquiry} onChange={(option: OptionType) =>  setSelectedInquiry(option) }
                   />
                 </div>
               </div>
@@ -312,12 +352,17 @@ const [selectedInquiry, setSelectedInquiry] = useState<OptionType>({
                   Subject
                 </label>
                 <input
-                  id="subject"
-                  name="subject"
                   type="text"
                   placeholder="A brief introduction to your inquiry"
+                  {...register('Subject')}
                   className="w-full rounded-xl border border-zinc-200 bg-zinc-50/50 px-4 py-3.5 text-sm outline-none transition-all placeholder:text-zinc-400 hover:border-zinc-300 focus:border-zinc-950 focus:bg-white focus:ring-3 focus:ring-zinc-900/10"
                 />
+                 {errors.Subject && (
+                  <p className="text-red-500 text-xs p-1 flex items-center">
+                    <Image src='/images/warning.png' width={20} height={20} alt="warning"/>
+                    <span className="ml-2">{errors.Subject?.message}</span>
+                  </p>
+                  )}
               </div>
 
               <div>
@@ -332,37 +377,32 @@ const [selectedInquiry, setSelectedInquiry] = useState<OptionType>({
                     Be as detailed as you'd like
                   </span>
                 </div>
-
                 <textarea
-                  id="message"
-                  name="message"
-                  rows={6}
-                  required
+                  rows={8}
                   placeholder="Hey! I recently came across Paylume and really liked what you're building. I'd love to discuss..."
+                  {...register('Message')}
                   className="w-full resize-y rounded-xl border border-zinc-200 bg-zinc-50/50 px-4 py-3.5 text-sm leading-7 outline-none transition-all placeholder:text-zinc-400 hover:border-zinc-300 focus:border-zinc-950 focus:bg-white focus:ring-3 focus:ring-zinc-900/10"
                 />
+                {errors.Message && (
+                  <p className="text-red-500 text-xs p-1 flex items-center">
+                    <Image src='/images/warning.png' width={20} height={20} alt="warning"/>
+                    <span className="ml-2">{errors.Message?.message}</span>
+                  </p>
+                )}
               </div>
 
               <button
                 type="submit"
-                className="group flex w-full items-center justify-center gap-3 rounded-full bg-zinc-950 px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-zinc-950/10 transition-all duration-300 hover:-translate-y-1 hover:bg-zinc-800 hover:shadow-xl active:translate-y-0"
+                disabled={isSubmitting}
+                className="group flex items-center justify-center disabled:cursor-none cursor-pointer w-full gap-3 rounded-full bg-zinc-950 px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-zinc-950/10 transition-all duration-300 hover:-translate-y-1 hover:bg-zinc-800 hover:shadow-xl active:translate-y-0"
               >
-                <Send
-                  size={17}
-                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-                Send your inquiry
-                <ArrowUpRight
-                  size={17}
-                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
+                <span>Send your inquiry</span>
+                <Send size={17} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </button>
-
               <p className="text-center text-xs leading-6 text-zinc-400">
                 By submitting this form, you agree to have your information
                 used to respond to your inquiry.
               </p>
-
             </form>
           </div>
         </div>
@@ -384,84 +424,52 @@ const [selectedInquiry, setSelectedInquiry] = useState<OptionType>({
         </div>
 
         <div className="mt-10 divide-y divide-zinc-200 border-y border-zinc-200">
-          {[
-            {
-              question: "Can I reach out for professional work?",
-              answer:
-                "Absolutely. Share your project requirements, goals, and relevant context. We can discuss potential opportunities and whether there's a good fit.",
-            },
-            {
-              question: "Can I suggest a feature or improvement for Paylume?",
-              answer:
-                "Definitely. Product feedback, feature ideas, and suggestions are welcome. They help identify opportunities to improve the Paylume experience.",
-            },
-            {
-              question: "Can I discuss a business partnership or integration?",
-              answer:
-                "Yes. Use the inquiry form and select Business & Partnerships. Include a brief overview of your organization and the opportunity you're exploring.",
-            },
-            {
-              question: "What should I include in my message?",
-              answer:
-                "Introduce yourself, explain the purpose of your inquiry, and include any relevant links, requirements, or project details that would help provide context.",
-            },
-          ].map((item) => (
+          {questions.map((item) => (
             <details key={item.question} className="group py-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-left text-sm font-semibold text-zinc-800 marker:hidden">
                 {item.question}
-
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-zinc-200 text-zinc-500 transition-all duration-300 group-open:rotate-180 group-open:bg-zinc-950 group-open:text-white group-open:border-zinc-950">
                   <ChevronDown size={16} />
                 </span>
               </summary>
-
               <p className="mt-4 max-w-3xl pr-10 text-sm leading-7 text-zinc-500">
                 {item.answer}
               </p>
             </details>
           ))}
-
         </div>
       </section>
 
       {/* Closing CTA */}
       <section className="relative mx-auto max-w-7xl px-5 pb-24 pt-12 sm:px-8 lg:px-12">
-
         <div className="relative overflow-hidden rounded-4xl bg-zinc-100 px-7 py-14 text-center sm:px-12 sm:py-20">
           <div className="pointer-events-none absolute -left-20 -top-40 h-80 w-80 rounded-full border border-zinc-300/60" />
           <div className="pointer-events-none absolute -left-10 -top-32 h-60 w-60 rounded-full border border-zinc-300/60" />
           <div className="pointer-events-none absolute -bottom-48 -right-20 h-96 w-96 rounded-full border border-zinc-300/60" />
-
           <div className="relative z-10 mx-auto max-w-2xl">
-
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-zinc-200 bg-white shadow-sm">
               <Code2 size={22} />
             </div>
-
             <h2 className="mt-7 text-3xl font-semibold tracking-tight sm:text-4xl">
               The next great idea could start here.
             </h2>
-
             <p className="mx-auto mt-5 max-w-xl text-sm leading-8 text-zinc-500 sm:text-base">
               Whether you have a vision to share, a challenge to solve,
               or an opportunity worth exploring, don't hesitate to reach out.
             </p>
-
-            <a
-              href="#contact-form"
-              className="group mt-8 inline-flex items-center gap-2 rounded-full bg-zinc-950 px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-zinc-800 hover:shadow-xl"
+            <button
+              onClick={() => scrollTo('contact')}
+              className="group mt-8 inline-flex items-center cursor-pointer gap-2 rounded-full bg-zinc-950 px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-zinc-800 hover:shadow-xl"
             >
               Let's connect
               <ArrowUpRight
                 size={17}
                 className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
               />
-            </a>
-
+            </button>
           </div>
         </div>
       </section>
-
     </main>
   );
 }

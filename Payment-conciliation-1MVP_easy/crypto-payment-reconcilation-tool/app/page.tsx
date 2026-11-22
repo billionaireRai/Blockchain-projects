@@ -25,7 +25,6 @@ import TwitterLogo from '@/public/images/twitter.png';
 import GithubLogo from '@/public/images/github.png';
 import { Increasingdot } from "@/components/Increasingdot";
 import { BarChart3Icon, Link as LINK , LucideVerified , Zap, ShieldCheck, Activity,BarChart3 ,Clock3,LockKeyhole , ArrowUpCircleIcon, FunctionSquareIcon , Plug, Database, GitCompareArrows, SearchCheck, CircleAlert, FileCheck2, LucideHandshake, LucideRocket, LockKeyholeOpenIcon, ChartBarIncreasingIcon, TriangleAlertIcon, LucideLayoutDashboard, ActivitySquareIcon, ShieldCheckIcon, CircleCheckIcon, LogsIcon, StarIcon, List, AtSignIcon } from "lucide-react";
-import { handleScrollToTop } from "@/lib/autoscroll.utils";
 import { keyValuePair } from "@/types/keyvalue.type";
 import { WalletNameImgType } from "@/types/walletnameimg.type";
 
@@ -252,8 +251,7 @@ const socialMedia:WalletNameImgType[] = [
 
   return (
     <div className="flex flex-col flex-1 h-fit m-1 rounded-lg items-center justify-between font-rubik">
-     <div 
-     className="HERO-SECTION flex flex-col lg:flex-row h-fit w-full gap-1 mb-20 rounded-lg">
+     <div className="HERO-SECTION flex flex-col lg:flex-row h-fit w-full gap-1 mb-20 rounded-lg">
       <div className="HERO-LEFT rounded-lg h-full flex flex-col justify-center gap-1.5 flex-1 p-1">
         <div className="TOP-TITLE border border-red-600/60 ring-3 ring-red-500/10 text-sm rounded-full text-red-600 flex gap-3 items-center justify-between h-10 w-fit p-4">
           <Activebeep />
@@ -262,7 +260,10 @@ const socialMedia:WalletNameImgType[] = [
         <div className="HERO_TITLE rounded-lg p-2 font-bold">
           <section className="text-6xl">
             Reconcile Every <span className="text-red-600">Ethereum</span> Crypto Payment 
-            <div className="text-red-600 flex items-baseline"><span>Automatically</span><Increasingdot Number={4} Color="red" /></div>
+            <div className="text-red-600 flex items-baseline">
+              <span>Automatically</span>
+              <Increasingdot Number={4} Color="red" />
+            </div>
           </section>
         </div>
         <div className="FEATURE-SECTION rounded-lg gap-1 flex">
@@ -696,6 +697,7 @@ const socialMedia:WalletNameImgType[] = [
           <motion.div 
           initial={{ scale:0.9 , opacity:0 }}
           whileInView={{ scale: 1, opacity: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration:0.4 , delay:0.4 }}
           className="items-center justify-center rounded-lg hidden sm:flex">
             <span className="bg-yellow-100 rounded-full p-5">
@@ -805,10 +807,6 @@ const socialMedia:WalletNameImgType[] = [
       </motion.div>
      </div>
 
-
-     <span onClick={() => { handleScrollToTop('scrollsec') }} className="fixed left-1/2 bottom-2 hover:scale-101 hover:bg-red-50 p-1 rounded-full cursor-pointer backdrop-blur-md">
-      <ArrowUpCircleIcon size={40} />
-    </span>
     </div>
   );
 }
