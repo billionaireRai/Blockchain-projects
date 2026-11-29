@@ -2,9 +2,9 @@ import { Pricing } from "./pricing-ui";
 import type { Metadata } from "next" ;
 
 export const metadata: Metadata = {
-  title: "Get Registered On Paylume | Paylume",
+  title: "Pricing & Plans | Paylume",
   description:
-    "Complete registration by Creating your Paylume account and start reconciling Ethereum payments for free with confidence...",
+    "Explore Paylume's pricing plans and choose the right solution to automate Ethereum payment reconciliation with transparency, accuracy, and confidence.",
 };
 
 export default function page() {

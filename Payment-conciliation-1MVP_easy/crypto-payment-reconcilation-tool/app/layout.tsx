@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
          <Rainbowprovider>
           <EasyTopScroll>
             <NavigationBar />
-            <main className="mt-24">
+            <main className="mt-20">
               {children}
             </main>
           </EasyTopScroll>

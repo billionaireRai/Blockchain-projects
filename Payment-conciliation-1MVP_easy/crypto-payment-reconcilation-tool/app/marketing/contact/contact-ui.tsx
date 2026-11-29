@@ -99,7 +99,7 @@ export function Contact() {
   }
 
   return (
-    <main className="relative overflow-hidden bg-white text-zinc-950">
+    <main className="relative overflow-hidden bg-white font-rubik text-zinc-950">
       {/* Background decoration */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -top-45 left-1/2 h-125 w-175 -translate-x-1/2 rounded-full bg-zinc-100/80 blur-[120px]" />

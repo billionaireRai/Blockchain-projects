@@ -13,7 +13,6 @@ import { useWorkspaceState } from "@/states/workspace.state";
 import { ArrowLeftRight, RefreshCcw, Wallet, Users, Loader2,FileText, BarChart3 , LogIn , UserRoundPlus, WalletCardsIcon, AtSignIcon, LayoutDashboardIcon, ListChevronsUpDown, ListChevronsDownUp, ArrowRightCircle, LogsIcon, LogOut, FileCodeCornerIcon, TagsIcon, MessageCircle } from "lucide-react";
 import usePopClose from "@/hooks/usePopClose";
 import { useAuthState } from "@/states/auth.state";
-import { handleLogoutTrigger } from "@/lib/logout.utils";
 import { useGlobalUI } from "@/states/ui.state";
 
 export default function NavigationBar() {
@@ -109,7 +108,7 @@ if (pathNotAllowed.some((p) =>  currentpath.startsWith(p))) return null ;
 
   return (
     <>
-     <div className="fixed top-3 w-full z-20 rounded-2xl px-2 shadow-md">
+     <div className="fixed top-1 w-full z-20 rounded-2xl px-2 shadow-md">
       <div className="relative flex items-center justify-between rounded-full backdrop-blur-sm font-rubik p-1">
         <section className="rounded-full shrink-0" >
           <Image src={logo} alt="paylume.logo" height={150} width={150} className=" rounded-full hidden md:block" />
