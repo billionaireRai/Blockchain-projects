@@ -6,15 +6,41 @@ import { useState } from 'react';
 
 const plans = [
   {
+  name: 'Free',
+  description:
+    'A great starting point for individuals, developers, and small businesses exploring automated Ethereum payment reconciliation. Monitor your wallet activity, track essential transactions, and experience the convenience of centralized payment tracking. Perfect for getting started with blockchain payment monitoring before scaling your operations.',
+  monthly: 0,
+  yearly: 0,
+  features: [
+    'Can make upto 2 workspaces with 5 wallets & 5 members each.',
+    'Can monitor up to 50 transactions / month',
+    'Single chain support (Ethereum).',
+    'Access transaction history of up to 1 month.',
+    'create simple payment invoices.',
+    'Basic transaction details.',
+    'Standard fiat value conversion.',
+    'Limited analytics support.',
+    'Basic notifications with no data export capabilities.'
+  ],
+  button: 'Already here !',
+ },
+  {
     name: 'Standard',
     description:
       'Perfect for startups, freelancers, and small businesses getting started with Ethereum payments. Automate your day-to-day payment reconciliation, monitor multiple wallets, and keep track of every transaction through a centralized dashboard. An ideal choice for businesses processing up to 500 transactions per month without the complexity of managing payments manually.',
     monthly: 999,
     yearly: 799,
-    features: [
-      'Up to 500 transactions / month',
-      'Single chain support ( Ethereum )',
-      'Last 5 month '
+    features: [ 
+      'Gets an account verification blue tick icon.',
+      'Can make upto 5 workspaces with 10 wallets & 15 members each.',
+      'Can make up to 500 transactions / month',
+      'Single chain support (Ethereum).',
+      'create custom payment invoices.',
+      'Access transaction history of upto last 5 months.',
+      'Basic transaction classification details.',
+      'Accurate fiat value conversion',
+      'Basic analytics support.',
+      'Notifications alterts with limited data export capabilities.'
     ],
     button: 'Get Started',
   },
@@ -26,13 +52,15 @@ const plans = [
     yearly: 1999,
     popular: true,
     features: [
-      'Up to 5,000 transactions / month',
-      'Everything in Standard',
-      'Advanced reconciliation engine',
+      'Can make upto 10 workspaces with 20 wallets & unlimited members each.',
+      'Can make up to 5,000 transactions / month.',
+      'Everything in Standard.',
+      'Entire transaction history access.',
+      'Full data export capabilites',
+      'Fast wallet synchronization priority (Short polling interval).',
+      'Advanced invoice reconciliation engine',
       'Real-time transaction tracking',
-      'Automated payment status updates',
-      'Exportable financial reports',
-      'Priority support',
+      'Automated payment status updates'
     ],
     button: 'Subscribe',
   },
@@ -43,13 +71,12 @@ const plans = [
     monthly: 5999,
     yearly: 4799,
     features: [
-      'Up to 25,000 transactions / month',
+      'No limits on workspaces , wallets or members (Fair usage recommended).',
+      'can make up to 25,000 transactions / month',
       'Everything in Pro',
       'Advanced analytics & insights',
-      'API access & webhooks',
       'Custom reconciliation rules',
-      'Multiple team members',
-      'Dedicated support',
+      'Dedicated 24/7 customer support',
     ],
     button: 'Proceed',
   },
@@ -119,7 +146,7 @@ export function Pricing() {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {plans.map((plan) => (
             <div
               key={plan.name}
@@ -148,7 +175,7 @@ export function Pricing() {
               </div>
 
               {/* Price */}
-              <div className="mt-7 mb-7">
+              <div className="mt-7">
                 <div className="flex items-end gap-1">
                   <span className="text-4xl font-bold tracking-tight text-slate-900">
                     ₹{(yearly ? plan.yearly : plan.monthly).toLocaleString('en-IN')}
@@ -173,8 +200,9 @@ export function Pricing() {
               </div>
 
               {/* CTA */}
+              {plan.name !== 'Free' && (
               <button
-                className={`w-full flex items-center justify-center gap-2 cursor-pointer hover:shadow-md py-3.5 rounded-xl font-semibold text-sm transition-all duration-200 ${
+                className={`w-full flex items-center mt-5 justify-center gap-2 cursor-pointer hover:shadow-md py-3.5 rounded-xl font-semibold text-sm transition-all duration-200 ${
                   plan.popular
                     ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-100'
                     : 'bg-slate-50 hover:bg-slate-100 text-slate-800'
@@ -183,6 +211,7 @@ export function Pricing() {
                 <span>{plan.button}</span>
                 <ArrowBigRightIcon size={22} />
               </button>
+              )}
 
               {/* Features */}
               <div className="border-t border-slate-100 mt-8 pt-7 flex-1">

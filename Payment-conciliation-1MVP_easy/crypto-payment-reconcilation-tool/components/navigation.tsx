@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { NavItemsType } from "@/types/navitem.type"
 import { useWorkspaceState } from "@/states/workspace.state";
-import { ArrowLeftRight, RefreshCcw, Wallet, Users, Loader2,FileText, BarChart3 , LogIn , UserRoundPlus, WalletCardsIcon, AtSignIcon, LayoutDashboardIcon, ListChevronsUpDown, ListChevronsDownUp, ArrowRightCircle, LogsIcon, LogOut, FileCodeCornerIcon, TagsIcon, MessageCircle } from "lucide-react";
+import { ArrowLeftRight, RefreshCcw, Wallet, Users, Loader2,FileText, BarChart3 , LogIn , UserRoundPlus, WalletCardsIcon, AtSignIcon, LayoutDashboardIcon, ListChevronsUpDown, ListChevronsDownUp, ArrowRightCircle, LogsIcon, LogOut, FileCodeCornerIcon, TagsIcon, MessageCircle, Blocks } from "lucide-react";
 import usePopClose from "@/hooks/usePopClose";
 import { useAuthState } from "@/states/auth.state";
 import { useGlobalUI } from "@/states/ui.state";
@@ -28,63 +28,63 @@ export default function NavigationBar() {
   const loginPopUpRef = useRef<HTMLDivElement>(null)
 
   // navigations items in option... 
-const navItems:NavItemsType[] = [
-{
-  icon: <LayoutDashboardIcon size={25} />,
-  label: "Dashboard",
-  description:
-    "Get comprehensive overview of your account, including transaction activity, transaction performance, reconciliation status, wallet balances, and key financial insights.",
-},
-{
-  icon: <ArrowLeftRight size={25} />,
-  label: "Transactions",
-  urlRoute:"transactions",
-  description:
-    "View, search, filter, and manage all financial transactions while tracking their status, source, amount, and associated payment details.",
-},
-{
-  icon: <RefreshCcw size={25} />,
-  label: "Reconciliations",
-  urlRoute: "reconciliations",
-  description:
-  "Match transactions across payment sources and financial records, identify discrepancies, resolve mismatches, and monitor reconciliation progress.",
-},
-{
-  icon: <Wallet size={25} />,
-  label: "Wallets",
-  urlRoute: "wallets",
-  description:
-  "Manage connected wallets, monitor available and settled balances, review wallet activity, and keep track of funds across your accounts.",
-},
-{
-  icon: <Users size={25} />,
-  label: "Users",
-  urlRoute: "users",
-  description:
-  "Manage members, there wallets, assign roles and permissions, control account access, and maintain secure access to your organization's financial data.",
-},
-{
-  icon: <FileText size={25} />,
-  label: "Invoices",
-  urlRoute: "invoices",
-  description:
-  "Create, manage, and track invoices while monitoring transaction status, outstanding amounts, due dates, and associated customer transactions.",
-},
-{
-  icon: <BarChart3 size={25} />,
-  label: "Reports",
-  urlRoute: "reports",
-  description:
-  "Analyze financial performance with detailed reports on transactions, reconciliations, balances, and other important business metrics.",
-},
-{
-  icon: <LogsIcon size={25} />,
-  label: "Audit Logs",
-  urlRoute: "auditlogs",
-  description:
-    "Track system activities, monitor user actions, review security events, and maintain a detailed history of changes for transparency and accountability.",
-},
-]
+const navItems: NavItemsType[] = [
+  {
+    icon: <LayoutDashboardIcon size={25} />,
+    label: "Dashboard",
+    description:
+      "Monitor transactions, balances, reconciliation status, and key financial insights.",
+  },
+  {
+    icon: <ArrowLeftRight size={25} />,
+    label: "Transactions",
+    urlRoute: "transactions",
+    description:
+      "View, filter, and track transactions, payment sources, and statuses.",
+  },
+  {
+    icon: <RefreshCcw size={25} />,
+    label: "Reconciliations",
+    urlRoute: "reconciliations",
+    description:
+      "Match financial records, identify discrepancies, and track reconciliation progress.",
+  },
+  {
+    icon: <Wallet size={25} />,
+    label: "Wallets",
+    urlRoute: "wallets",
+    description:
+      "Manage connected wallets, monitor balances, and track fund movements.",
+  },
+  {
+    icon: <Users size={25} />,
+    label: "Users",
+    urlRoute: "users",
+    description:
+      "Manage team members, assign roles, and control access permissions.",
+  },
+  {
+    icon: <FileText size={25} />,
+    label: "Invoices",
+    urlRoute: "invoices",
+    description:
+      "Create and track invoices, payments, due dates, and outstanding amounts.",
+  },
+  {
+    icon: <BarChart3 size={25} />,
+    label: "Reports",
+    urlRoute: "reports",
+    description:
+      "Analyze transaction activity, financial performance, and reconciliation metrics.",
+  },
+  {
+    icon: <LogsIcon size={25} />,
+    label: "Audit Logs",
+    urlRoute: "auditlogs",
+    description:
+      "Review user activities, security events, and system changes.",
+  },
+];
 
 usePopClose(loginPop,setloginPop,loginPopUpRef) ;
 usePopClose(openOptions,setopenOptions,optionRef) ;
@@ -199,13 +199,24 @@ if (pathNotAllowed.some((p) =>  currentpath.startsWith(p))) return null ;
        >
         {navItems.map((nav,index) => (
          <Link href={`/dashboard/${activeWorkspaceId}/${nav.urlRoute || ''}`} key={index} className="rounded-xl cursor-pointer border border-white hover:border-zinc-400 hover:bg-zinc-100 ring-0 hover:ring-3 hover:ring-zinc-600/10 flex items-center justify-start gap-1 p-2 transition-colors duration-300">
-           <div className="p-2 rounded-full">{nav.icon}</div>
-           <div className="flex flex-col">
-             <span className="font-semibold rounded-2xl p-1 text-md">{nav.label}</span>
-             <p className="text-xs text-gray-400 rounded-lg px-1">{nav.description}</p>
+           <div className="flex flex-col items-start justify-center">
+             <div className="font-semibold flex items-center justify-start rounded-2xl p-1 text-md">
+              <span className="p-2 rounded-full">{nav.icon}</span>
+              <span>{nav.label}</span>
+             </div>
+             <p className="text-xs text-gray-400 rounded-lg px-1 mx-3">{nav.description}</p>
            </div>
          </Link>
         ))}
+        <Link href='/dashboard/workspaces' className="rounded-xl cursor-pointer border border-white hover:border-zinc-400 hover:bg-zinc-100 ring-0 hover:ring-3 hover:ring-zinc-600/10 flex items-center justify-start gap-1 p-2 transition-colors duration-300">
+           <div className="flex flex-col items-start justify-center">
+             <div className="font-semibold flex items-center justify-start rounded-2xl p-1 text-md">
+              <span className="p-2 rounded-full"><Blocks size={25} /></span>
+              <span>Workspaces</span>
+             </div>
+             <p className="text-xs text-gray-400 rounded-lg px-1 mx-3">Create and manage workspaces, team members, wallets, and settings.</p>
+           </div>
+         </Link>
         <Link href={`/profile/${user?.username}`} className="rounded-xl group cursor-pointer border border-white hover:border-red-600 hover:bg-red-50 hover:ring-3 hover:ring-red-700/8 flex gap-1 items-center justify-center p-2 transition-colors duration-300">
          <div className="size-14 shrink-0 overflow-hidden rounded-full">
            <Image
