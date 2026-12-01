@@ -108,7 +108,7 @@ if (pathNotAllowed.some((p) =>  currentpath.startsWith(p))) return null ;
 
   return (
     <>
-     <div className="fixed top-1 w-full z-20 rounded-2xl px-2 shadow-md">
+     <div className="fixed top-1 w-full z-20 rounded-2xl px-2 bg-tr ashadow-md">
       <div className="relative flex items-center justify-between rounded-full backdrop-blur-sm font-rubik p-1">
         <section className="rounded-full shrink-0" >
           <Image src={logo} alt="paylume.logo" height={150} width={150} className=" rounded-full hidden md:block" />
@@ -131,11 +131,11 @@ if (pathNotAllowed.some((p) =>  currentpath.startsWith(p))) return null ;
         </div>
          {( isAuth && authStatus === 'authenticated' ) ? (
           <div className="flex items-center gap-2 justify-center w-fit rounded-full">
-           <div 
+           {/* <div 
             onClick={() => { setopenOptions(!openOptions) }} 
             className="flex w-fit cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-white dark:text-white hover:bg-gray-50 p-2 text-black">
             { openOptions ? <ListChevronsDownUp size={20} /> : <ListChevronsUpDown size={20} /> }
-           </div>
+           </div> */}
            <button onClick={() => setlogoutModal(true)} className="flex cursor-pointer items-center justify-center gap-1.5 rounded-full bg-zinc-950  px-3 py-2 text-white ease-out hover:bg-zinc-900 ring-0 hover:ring-4 hover:ring-zinc-950/5" >
             <LogOut size={20} />
             <span>Log Out</span>
@@ -187,7 +187,7 @@ if (pathNotAllowed.some((p) =>  currentpath.startsWith(p))) return null ;
          )}
         </section>
       </div>
-      {openOptions && (
+     {/* {openOptions && (
        <motion.div
          ref={optionRef}
          initial={{ opacity: 0, scale: 0.85, y: -8 }}
@@ -241,7 +241,9 @@ if (pathNotAllowed.some((p) =>  currentpath.startsWith(p))) return null ;
          </motion.div>
         </Link>
        </motion.div>
-      )}
+      )} */}
+
+      {/* start with puting profile access on nav bar... */}
      </div>
     </>
   )

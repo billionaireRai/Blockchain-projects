@@ -8,13 +8,13 @@ function ProvidersInner({ children }: { children: React.ReactNode }) {
   return (
     <>
       <ToastContainer
-        hideProgressBar={false}
+        hideProgressBar={true}
+        closeButton={false}
         newestOnTop
         closeOnClick
         pauseOnHover
         draggable
         position="top-right"
-        theme="light"
         autoClose={3000}
         pauseOnFocusLoss
         limit={5}
