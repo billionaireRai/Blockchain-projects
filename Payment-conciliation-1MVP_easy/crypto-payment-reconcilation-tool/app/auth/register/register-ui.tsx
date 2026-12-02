@@ -12,7 +12,7 @@ import { emailRegex , workspaceRegex } from '@/lib/regex.utils';
 import logo from '@/public/images/paylume-logo.png';
 import { useConnectModal } from '@rainbow-me/rainbowkit';
 import RegisterAnimation from '@/public/svg/register-animation.svg' ;
-import { WalletNameImgType } from '@/types/walletnameimg.type';
+import { CustomImageType } from '@/types/customicon.type';
 import EthereumLogo from '@/public/images/ethereum.png' ;
 import Metamask from '@/public/images/metamask-logo.png' ;
 import Phantom from '@/public/images/phantom-logo.png' ;
@@ -29,7 +29,7 @@ export function Register () {
     Password:z.string().min(10).nonempty("Password is required for security")
   })
   const { register , handleSubmit , formState:{ errors , isSubmitting }} = useForm({ resolver:zodResolver(registerDataType) }) ;
-  const popularWallets:WalletNameImgType[] = [
+  const popularWallets:CustomImageType[] = [
   {
     name:'Metamask',
     staticimg:Metamask

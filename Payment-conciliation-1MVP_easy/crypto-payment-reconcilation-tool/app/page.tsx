@@ -26,7 +26,7 @@ import GithubLogo from '@/public/images/github.png';
 import { Increasingdot } from "@/components/Increasingdot";
 import { BarChart3Icon, Link as LINK , LucideVerified , Zap, ShieldCheck, Activity,BarChart3 ,Clock3,LockKeyhole , ArrowUpCircleIcon, FunctionSquareIcon , Plug, Database, GitCompareArrows, SearchCheck, CircleAlert, FileCheck2, LucideHandshake, LucideRocket, LockKeyholeOpenIcon, ChartBarIncreasingIcon, TriangleAlertIcon, LucideLayoutDashboard, ActivitySquareIcon, ShieldCheckIcon, CircleCheckIcon, LogsIcon, StarIcon, List, AtSignIcon } from "lucide-react";
 import { keyValuePair } from "@/types/keyvalue.type";
-import { WalletNameImgType } from "@/types/walletnameimg.type";
+import { WalletNameImgType } from "@/types/customicon.type";
 
 export default function Home() {  
   const [LoginHover, setLoginHover] = useState<boolean>(false);

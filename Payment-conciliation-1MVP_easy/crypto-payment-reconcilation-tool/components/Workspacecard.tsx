@@ -76,7 +76,7 @@ export default function WorkspaceCard({ id, name, description, status, memberCou
   usePopClose(OpenOptions,setOpenOptions,controlRef) 
 
   return (
-    <article className="group w-full max-w-140 rounded-2xl border border-gray-200 bg-white font-rubik shadow-sm transition-all duration-200 ease-out hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-gray-200/60"
+    <article className="group w-full max-w-125 rounded-2xl border border-gray-200 bg-white font-rubik shadow-sm transition-all duration-200 ease-out hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-gray-200/60"
     >
       {/* HEADER */}
       <div className="flex items-start gap-4 px-5 pt-5">
@@ -210,7 +210,7 @@ export default function WorkspaceCard({ id, name, description, status, memberCou
           onClick={() => handleOpenWorkSpace()}
           className="inline-flex cursor-pointer shrink-0 items-center justify-center gap-2 rounded-full bg-blue-50 px-3.5 py-2.5 text-xs font-semibold text-blue-700 transition-all duration-200 hover:bg-blue-100"
         >
-          <span>Open Workspace</span>
+          <span>Open</span>
           <FolderOpenIcon size={18} strokeWidth={2} />
         </button>
       </div>

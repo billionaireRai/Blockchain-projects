@@ -10,7 +10,7 @@ import { Mail, Lock , LogIn } from "lucide-react"; // lightweight icons
 import { emailRegex } from '@/lib/regex.utils';
 import logo from '@/public/images/paylume-logo.png';
 import LoginHero from '@/public/images/login-hero.jpg' ;
-import { WalletNameImgType } from '@/types/walletnameimg.type';
+import { WalletNameImgType } from '@/types/customicon.type';
 import EthereumLogo from '@/public/images/ethereum.png' ;
 import Metamask from '@/public/images/metamask-logo.png' ;
 import Phantom from '@/public/images/phantom-logo.png' ;
