@@ -21,7 +21,7 @@ const statusStyles: Record<WorkspaceStatus, string> = {
 };
 
 
-export default function WorkspaceCard({ id, name, description, status, memberCount, members = [], createdAt, metrics = [] }: WorkspaceCardProps) {
+export default function WorkspaceCard({ id, name, iconimg, description, status, memberCount, members = [], createdAt, metrics = [] }: WorkspaceCardProps) {
   const visibleMembers = members.slice(0,3); // showing there avatar...
   const remainingMembers = Math.max(memberCount - visibleMembers.length,0); // other members...
   const controlRef = useRef<HTMLDivElement>(null);
@@ -76,7 +76,7 @@ export default function WorkspaceCard({ id, name, description, status, memberCou
   usePopClose(OpenOptions,setOpenOptions,controlRef) 
 
   return (
-    <article className="group w-full max-w-125 rounded-2xl border border-gray-200 bg-white font-rubik shadow-sm transition-all duration-200 ease-out hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-gray-200/60"
+    <article className="group w-full max-w-125 rounded-2xl border border-gray-200 bg-white font-rubik shadow-lg transition-all duration-200 ease-out hover:-translate-y-1 hover:border-blue-200 hover:shadow-2xl hover:shadow-gray-200/60"
     >
       {/* HEADER */}
       <div className="flex items-start gap-4 px-5 pt-5">
@@ -84,7 +84,7 @@ export default function WorkspaceCard({ id, name, description, status, memberCou
         <div
           className="flex size-15 shrink-0 items-center justify-center rounded-full border border-blue-100 bg-linear-to-br from-blue-100 to-indigo-50 text-blue-700"
         >
-          <Building2 size={30} strokeWidth={1.8} />
+          <img src={iconimg} width={60} height={60} alt='wsp-icon' className='size-full object-cover rounded-full'/>
         </div>
 
         {/* WORKSPACE DETAILS */}

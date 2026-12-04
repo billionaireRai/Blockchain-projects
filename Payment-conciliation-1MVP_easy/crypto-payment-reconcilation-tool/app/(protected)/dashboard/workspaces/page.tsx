@@ -1,22 +1,43 @@
 'use client'
 
-import { useState } from 'react';
+import { useState , useEffect } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { CustomImageType } from '@/types/customicon.type';
-import { WorkspaceCardProps } from '@/types/workspace.type';
+import { WorkspaceCardProps , WorkspaceSortType, WorkspaceTabType } from '@/types/workspace.type';
 import { Wallet, ArrowLeftRight, FileText, ShieldCheck, BlocksIcon, Search, ChevronsUpDownIcon, ChevronDownCircle, Grid2X2, List } from 'lucide-react';
 import Wspteams from '@/public/images/wspteams.png';
 import Phantom from '@/public/images/phantom-logo.png';
 import Tangem from '@/public/images/tangem-logo.png';
 import Metamask from '@/public/images/metamask-logo.png';
 import WorkspaceCard from '@/components/Workspacecard';
+import { useSearchParams } from 'next/navigation';
+import { ConvertToUrlConvention } from '@/lib/string.utils';
 
 export default function WorkspaceList() {
+const SortOptions : { label:string , value:WorkspaceSortType }[] = [
+  { label: 'Recently Updated', value: 'RECENTLY_UPDATED' },
+  { label: 'Newest First', value: 'NEWEST_FIRST' },
+  { label: 'Oldest First', value: 'OLDEST_FIRST' },
+  { label: 'Name (A–Z)', value: 'NAME_ASC' },
+  { label: 'Name (Z–A)', value: 'NAME_DESC' },
+  { label: 'Most Members', value: 'MOST_MEMBERS' },
+  { label: 'Most Transactions', value: 'MOST_TRANSACTION' },
+]
+
+const size:number = 6 ;
+const [Page, setPage] = useState<number>(1); 
+const searchParams = useSearchParams() ; // initializing search params hook... 
+const [Loading, setLoading] = useState<boolean>(false);
+const [SearchQuery, setSearchQuery] = useState<string>('');
+const [ActiveTab, setActiveTab] = useState<WorkspaceTabType>('All');
+const [ActiveSort, setActiveSort] = useState<WorkspaceSortType>('RECENTLY_UPDATED');
 const [Workspaces, setWorkspaces] = useState<WorkspaceCardProps[]>([
   {
     id: 'ws_001',
     name: 'AlpheNex',
+    iconimg: 'https://api.dicebear.com/9.x/initials/svg?seed=AlpheNex',
     description: 'Main workspace for managing business payments, transactions, and financial reconciliation.',
     status: 'ACTIVE',
     memberCount: 5,
@@ -36,6 +57,7 @@ const [Workspaces, setWorkspaces] = useState<WorkspaceCardProps[]>([
   {
     id: 'ws_002',
     name: 'Nova Commerce',
+    iconimg: 'https://api.dicebear.com/9.x/initials/svg?seed=Nova%20Commerce',
     description: 'Centralized payment operations and order settlements for an expanding e-commerce business.',
     status: 'ACTIVE',
     memberCount: 8,
@@ -55,6 +77,7 @@ const [Workspaces, setWorkspaces] = useState<WorkspaceCardProps[]>([
   {
     id: 'ws_003',
     name: 'Pixel Ventures',
+    iconimg:'https://api.dicebear.com/9.x/initials/svg?seed=Pixel%20Ventures',
     description: 'Financial workspace for tracking client payments, project expenses, and recurring revenue.',
     status: 'ACTIVE',
     memberCount: 4,
@@ -74,6 +97,7 @@ const [Workspaces, setWorkspaces] = useState<WorkspaceCardProps[]>([
   {
     id: 'ws_004',
     name: 'Quantum Finance',
+    iconimg: 'https://api.dicebear.com/9.x/initials/svg?seed=Quantum%20Finance',
     description: 'Dedicated workspace for financial analytics, payment verification, and settlement management.',
     status: 'ACTIVE',
     memberCount: 12,
@@ -93,6 +117,7 @@ const [Workspaces, setWorkspaces] = useState<WorkspaceCardProps[]>([
   {
     id: 'ws_005',
     name: 'CryptoFlow',
+    iconimg: 'https://api.dicebear.com/9.x/initials/svg?seed=CryptoFlow',
     description: 'Manage digital asset payments, blockchain transaction records, and crypto payment reconciliation.',
     status: 'ACTIVE',
     memberCount: 6,
@@ -112,6 +137,7 @@ const [Workspaces, setWorkspaces] = useState<WorkspaceCardProps[]>([
   {
     id: 'ws_006',
     name: 'Meridian Studios',
+    iconimg: 'https://api.dicebear.com/9.x/initials/svg?seed=Meridian%20Studios',
     description: 'Payment management and financial reporting for creative projects and international clients.',
     status: 'INACTIVE',
     memberCount: 3,
@@ -131,6 +157,7 @@ const [Workspaces, setWorkspaces] = useState<WorkspaceCardProps[]>([
   {
     id: 'ws_007',
     name: 'Apex Technologies',
+    iconimg: 'https://api.dicebear.com/9.x/initials/svg?seed=Apex%20Technologies',
     description: 'Enterprise workspace for managing vendor settlements, operational expenses, and financial workflows.',
     status: 'ACTIVE',
     memberCount: 15,
@@ -150,6 +177,7 @@ const [Workspaces, setWorkspaces] = useState<WorkspaceCardProps[]>([
   {
     id: 'ws_008',
     name: 'Urban Retail',
+    iconimg: 'https://api.dicebear.com/9.x/initials/svg?seed=Urban%20Retail',
     description: 'A unified workspace for retail payment tracking, daily sales reconciliation, and invoice management.',
     status: 'SUSPENDED',
     memberCount: 2,
@@ -186,9 +214,24 @@ const WspIcons:CustomImageType[] = [
   }
 ]
 
+// function fethcing workspaces...
+async function FetchingWorkspaces() {
+  if (searchParams.get('status') || searchParams.get('sort') ) {
+    
+  }
+
+}
+
+// useeffect for fethcing workspaces...
+useEffect(() => {
+  FetchingWorkspaces();
+
+}, [Page])
+
+
   return (
-    <div className='TOPCONTAINER font-rubik flex flex-col gap-1 p-1 m-1 rounded-lg'>
-      <header className='HEADERCARD h-fit rounded-xl p-1 flex flex-col-reverse md:flex-row gap-1 items-start justify-center lg:items-center lg:justify-center bg-linear-to-tr from-zinc-100 via-zinc-50 to-white'>
+    <div className='TOPCONTAINER font-rubik flex flex-col gap-6 p-1 m-1 rounded-lg'>
+      <header className='HEADERCARD h-fit rounded-xl p-1 flex flex-col-reverse md:flex-row gap-1 items-start justify-center lg:items-center lg:justify-center bg-linear-to-tr from-zinc-200/60 via-zinc-50 to-white'>
         <div className='flex-2 flex flex-col items-start gap-2 h-full rounded-xl p-3'>
           <div className='bg-white flex items-center justify-between font-semibold w-fit py-2 px-3 gap-3 text-sm rounded-full'>
             <BlocksIcon size={20} strokeWidth={2.5} />
@@ -223,24 +266,26 @@ const WspIcons:CustomImageType[] = [
           <ul className='relative lg:flex-1 w-full min-w-0 rounded-full group p-1 flex items-center justify-start'>
             <Search size={20} strokeWidth={1.8} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-gray-500" />
             <input
+              value={SearchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search your desired workspace..."
               autoComplete="off"
               className="h-12 w-full rounded-full border border-gray-200 bg-gray-100/50 pl-11 pr-4 text-sm placeholder:text-xs text-gray-800 placeholder:text-gray-400 outline-none transition-all duration-200 hover:border-gray-300 hover:bg-white focus:border-gray-500 focus:bg-white focus:ring-3 focus:ring-gray-500/10"
             />
           </ul>
           <ul className='lg:flex-1 w-full border border-gray-300 rounded-full flex items-center justify-evenly gap-1 text-xs p-2'>
-            <li className='hover:bg-gray-100 font-medium cursor-pointer shadow-sm hover:shadow-md flex-1 p-2.5 text-center rounded-full'>
+            <Link href={`/dashboard/workspaces?status=all`} className='hover:bg-gray-100 font-medium cursor-pointer shadow-sm hover:shadow-md flex-1 p-2.5 text-center rounded-full'>
               All [3]
-            </li>
-            <li className='hover:bg-gray-100 font-medium cursor-pointer shadow-sm hover:shadow-md flex-1 p-2.5 text-center rounded-full'>
+            </Link>
+            <Link href={`/dashboard/workspaces?status=active`} className='hover:bg-gray-100 font-medium cursor-pointer shadow-sm hover:shadow-md flex-1 p-2.5 text-center rounded-full'>
               Active [2]
-            </li>
-            <li className='hover:bg-gray-100 font-medium cursor-pointer shadow-sm hover:shadow-md flex-1 p-2.5 text-center rounded-full'>
+            </Link>
+            <Link href={`/dashboard/workspaces?status=inactive`} className='hover:bg-gray-100 font-medium cursor-pointer shadow-sm hover:shadow-md flex-1 p-2.5 text-center rounded-full'>
               INACTIVE [1]
-            </li>
-            <li className='hover:bg-gray-100 font-medium cursor-pointer shadow-sm hover:shadow-md flex-1 p-2.5 text-center rounded-full'>
+            </Link>
+            <Link href={`/dashboard/workspaces?status=suspended`} className='hover:bg-gray-100 font-medium cursor-pointer shadow-sm hover:shadow-md flex-1 p-2.5 text-center rounded-full'>
               SUSPENDED [0]
-            </li>
+            </Link>
           </ul>
           <ul className='lg:flex-1 flex items-center justify-end gap-3 w-full rounded-full font-medium p-1 h-full text-xs' >
             <div className='border border-gray-300 flex items-center justify-center rounded-full gap-2 w-fit py-2 px-3'>
@@ -255,7 +300,7 @@ const WspIcons:CustomImageType[] = [
           </ul>
         </nav>
       </main>
-      <div className="border border-black grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2 p-2 rounded-lg">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2 p-2 rounded-lg">
         {Workspaces.map((wsp,index) => (
           <WorkspaceCard key={index + 1} {...wsp} />
         ))}

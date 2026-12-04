@@ -8,6 +8,11 @@ const nextConfig:NextConfig = {
         hostname: 'randomuser.me',
         pathname: '/api/portraits/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'api.dicebear.com',
+        pathname: '/9.x/initials/svg'
+      }
     ],
   },
 };
