@@ -5,8 +5,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { CustomImageType } from '@/types/customicon.type';
-import { WorkspaceCardProps , WorkspaceSortType, WorkspaceTabType } from '@/types/workspace.type';
-import { Wallet, ArrowLeftRight, FileText, ShieldCheck, BlocksIcon, Search, ChevronsUpDownIcon, ChevronDownCircle, Grid2X2, List } from 'lucide-react';
+import ReactTooltip from '@/components/Tooltip';
+import { WorkspaceCardProps , WorkspaceSortType } from '@/types/workspace.type';
+import { Wallet, ArrowLeftRight, FileText, ShieldCheck, BlocksIcon, Search, ChevronsUpDownIcon, ChevronDownCircle, Grid2X2, List, MonitorCogIcon } from 'lucide-react';
 import Wspteams from '@/public/images/wspteams.png';
 import Phantom from '@/public/images/phantom-logo.png';
 import Tangem from '@/public/images/tangem-logo.png';
@@ -14,6 +15,8 @@ import Metamask from '@/public/images/metamask-logo.png';
 import WorkspaceCard from '@/components/Workspacecard';
 import { useSearchParams } from 'next/navigation';
 import { ConvertToUrlConvention } from '@/lib/string.utils';
+import Optioncard from '@/components/optioncard';
+import { keyValuePair } from '@/types/keyvalue.type';
 
 export default function WorkspaceList() {
 const SortOptions : { label:string , value:WorkspaceSortType }[] = [
@@ -25,14 +28,6 @@ const SortOptions : { label:string , value:WorkspaceSortType }[] = [
   { label: 'Most Members', value: 'MOST_MEMBERS' },
   { label: 'Most Transactions', value: 'MOST_TRANSACTION' },
 ]
-
-const size:number = 6 ;
-const [Page, setPage] = useState<number>(1); 
-const searchParams = useSearchParams() ; // initializing search params hook... 
-const [Loading, setLoading] = useState<boolean>(false);
-const [SearchQuery, setSearchQuery] = useState<string>('');
-const [ActiveTab, setActiveTab] = useState<WorkspaceTabType>('All');
-const [ActiveSort, setActiveSort] = useState<WorkspaceSortType>('RECENTLY_UPDATED');
 const [Workspaces, setWorkspaces] = useState<WorkspaceCardProps[]>([
   {
     id: 'ws_001',
@@ -214,9 +209,38 @@ const WspIcons:CustomImageType[] = [
   }
 ]
 
+const Tabs:keyValuePair[] = [
+  {
+    label:'ALL',
+    value:'all'
+  },
+  {
+    label:'ACTIVE',
+    value:'active'
+  },
+  {
+    label:'INACTIVE',
+    value:'inactive'
+  },
+  {
+    label:'SUSPENDED',
+    value:'suspended'
+  }
+] 
+
+const size:number = 6 ;
+const [Page, setPage] = useState<number>(1); 
+const searchParams = useSearchParams() ; // initializing search params hook... 
+const [DisplayFormat, setDisplayFormat] = useState< 'system' | 'grid' | 'flex' >('system')
+const [Loading, setLoading] = useState<boolean>(false);
+const [SearchQuery, setSearchQuery] = useState<string>('');
+const [ActiveTab, setActiveTab] = useState<keyValuePair>({ label:'ALL', value:'all' });
+const [ActiveSort, setActiveSort] = useState({ label: 'Recently Updated', value: 'RECENTLY_UPDATED' });
+
+
 // function fethcing workspaces...
 async function FetchingWorkspaces() {
-  if (searchParams.get('status') || searchParams.get('sort') ) {
+  if (searchParams.get('status')) {
     
   }
 
@@ -231,7 +255,7 @@ useEffect(() => {
 
   return (
     <div className='TOPCONTAINER font-rubik flex flex-col gap-6 p-1 m-1 rounded-lg'>
-      <header className='HEADERCARD h-fit rounded-xl p-1 flex flex-col-reverse md:flex-row gap-1 items-start justify-center lg:items-center lg:justify-center bg-linear-to-tr from-zinc-200/60 via-zinc-50 to-white'>
+      <header className='HEADERCARD h-fit rounded-xl mx-2 p-3 flex flex-col-reverse md:flex-row gap-1 items-start justify-center lg:items-center lg:justify-center bg-linear-to-tr from-zinc-200/40 via-zinc-50 to-white'>
         <div className='flex-2 flex flex-col items-start gap-2 h-full rounded-xl p-3'>
           <div className='bg-white flex items-center justify-between font-semibold w-fit py-2 px-3 gap-3 text-sm rounded-full'>
             <BlocksIcon size={20} strokeWidth={2.5} />
@@ -273,29 +297,46 @@ useEffect(() => {
               className="h-12 w-full rounded-full border border-gray-200 bg-gray-100/50 pl-11 pr-4 text-sm placeholder:text-xs text-gray-800 placeholder:text-gray-400 outline-none transition-all duration-200 hover:border-gray-300 hover:bg-white focus:border-gray-500 focus:bg-white focus:ring-3 focus:ring-gray-500/10"
             />
           </ul>
-          <ul className='lg:flex-1 w-full border border-gray-300 rounded-full flex items-center justify-evenly gap-1 text-xs p-2'>
-            <Link href={`/dashboard/workspaces?status=all`} className='hover:bg-gray-100 font-medium cursor-pointer shadow-sm hover:shadow-md flex-1 p-2.5 text-center rounded-full'>
-              All [3]
+          <ul className='lg:flex-1 w-full border-none rounded-full flex items-center justify-evenly gap-1 text-xs p-1'>
+           {Tabs.map((tab,idx) => (
+            <Link
+             key={idx}
+             href={`/dashboard/workspaces?status=${tab.value}`} 
+             onClick={() => setActiveTab(tab)}
+             className={`hover:bg-gray-100 ${ActiveTab.value === tab.value && 'bg-black text-white hover:bg-gray-950'} font-medium cursor-pointer shadow-sm hover:shadow-md flex-1 p-2.5 text-center rounded-full`}>
+              {tab.label}
             </Link>
-            <Link href={`/dashboard/workspaces?status=active`} className='hover:bg-gray-100 font-medium cursor-pointer shadow-sm hover:shadow-md flex-1 p-2.5 text-center rounded-full'>
-              Active [2]
-            </Link>
-            <Link href={`/dashboard/workspaces?status=inactive`} className='hover:bg-gray-100 font-medium cursor-pointer shadow-sm hover:shadow-md flex-1 p-2.5 text-center rounded-full'>
-              INACTIVE [1]
-            </Link>
-            <Link href={`/dashboard/workspaces?status=suspended`} className='hover:bg-gray-100 font-medium cursor-pointer shadow-sm hover:shadow-md flex-1 p-2.5 text-center rounded-full'>
-              SUSPENDED [0]
-            </Link>
+           ))}
           </ul>
-          <ul className='lg:flex-1 flex items-center justify-end gap-3 w-full rounded-full font-medium p-1 h-full text-xs' >
-            <div className='border border-gray-300 flex items-center justify-center rounded-full gap-2 w-fit py-2 px-3'>
-              <ChevronsUpDownIcon size={20} />
-              <span>SortBy : Recently Created</span>
-              <ChevronDownCircle size={20} />
+          <ul className='lg:flex-1 flex items-center justify-evenly lg:justify-end gap-3 w-full rounded-full font-medium p-1 h-full text-xs' >
+            <div className='flex items-center justify-center gap-1 shadow-lg rounded-xl p-1'>
+              <span 
+              data-tooltip-id="wsp-render-format" 
+              data-tooltip-content='System Prefered Display'
+              onClick={() => setDisplayFormat('system') } 
+              className={`rounded-xl hover:bg-gray-100 cursor-pointer p-2 ${DisplayFormat === 'system' && 'bg-black text-white hover:bg-gray-950'}`}>
+                <MonitorCogIcon size={20} strokeWidth='2.5' />
+              </span>
+              <span 
+              data-tooltip-id="wsp-render-format" 
+              data-tooltip-content='Grid Display' 
+              onClick={() => setDisplayFormat('grid') }
+              className={`rounded-xl hover:bg-gray-100 cursor-pointer p-2 ${DisplayFormat === 'grid' && 'bg-black text-white hover:bg-gray-950'}`}>
+                <Grid2X2 size={20} strokeWidth='2.5' />
+              </span>
+              <span 
+              data-tooltip-id="wsp-render-format" 
+              data-tooltip-content='Flex Display'
+              onClick={() => setDisplayFormat('flex') }
+              className={`rounded-xl hover:bg-gray-100 cursor-pointer p-2 ${DisplayFormat === 'flex' && 'bg-black text-white hover:bg-gray-950'}`}>
+                <List size={20} strokeWidth='2.5' />
+              </span>
+              <ReactTooltip id="wsp-render-format" place="bottom" offset={12} delayHide={2} />
             </div>
-            <div className='flex items-center justify-center gap-1 border border-black rounded-full p-0.5'>
-              <span className='rounded-full hover:bg-gray-600 cursor-pointer p-1.5'><Grid2X2 size={25} /></span>
-              <span className='rounded-full hover:bg-gray-600 cursor-pointer p-1.5'><List size={25} /></span>
+            <div className='border-none outline-none flex items-center transition-colors duration-200 justify-center rounded-xl gap-2 w-fit'>
+              <section className='flex items-center justify-center cursor-pointer rounded-full gap-2 w-full'>
+                <Optioncard placeholder='SORTBY' selectedValue={ActiveSort} options={SortOptions} onChange={(option) => setActiveSort(option)}  />
+              </section>
             </div>
           </ul>
         </nav>

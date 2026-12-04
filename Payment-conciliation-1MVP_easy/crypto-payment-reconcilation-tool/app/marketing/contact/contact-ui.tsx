@@ -340,7 +340,7 @@ export function Contact() {
                   What would you like to discuss?
                   <span className="ml-1 text-red-500">*</span>
                 </label>
-                  <Optioncard options={inquiryOptions} selectedValue={selectedInquiry} onChange={(option: OptionType) =>  setSelectedInquiry(option) }
+                  <Optioncard placeholder="Purpose for connection" options={inquiryOptions} selectedValue={selectedInquiry} onChange={(option: OptionType) =>  setSelectedInquiry(option) }
                   />
                 </div>
               </div>
