@@ -286,14 +286,14 @@ useEffect(() => {
           </span>
         </div>
       </header>
-      <section className='flex flex-col w-full md:flex-row md:items-center justify-start gap-2 rounded-xl h-90 mx-2 p-2' >
-        <div className='relative border-2 border-gray-400 overflow-hidden border-dashed rounded-xl flex-1 flex flex-col items-center justify-center gap-3 h-full p-2'>
+      <section className='flex flex-col w-full lg:flex-row lg:items-center justify-start gap-2 rounded-xl mx-2 p-2' >
+        <div className='relative border-2 border-gray-400 overflow-hidden border-dashed rounded-xl h-full flex-1 flex flex-col items-center justify-center gap-3 py-6 px-3'>
           <div className='flex flex-col items-center justify-center rounded-xl'>
             <div className='w-fit rounded-full flex md:flex-col flex-row items-center justify-center gap-2 p-2
             '>
               <motion.span 
-               animate={{ scale:[1,1.2,1.3,1.2,1] }}
-               transition={{ duration: 2 , repeat: Infinity, repeatType: "loop", ease: "easeInOut", delay: 0.5 }}
+               animate={{ scale:[1,1.02,1.04,1.06,1.04,1.02,1] }}
+               transition={{ duration: 1 , repeat: Infinity, repeatType: "loop", ease: "easeInOut", delay: 0.2 }}
                className='rounded-full group-hover:animate-none p-1.5'>
                 <PlusCircleIcon size={40} />
               </motion.span>
@@ -305,9 +305,9 @@ useEffect(() => {
             <span>Create Workspace</span>
             <span><ArrowRightCircleIcon size={20} /></span>
           </button>
-         <div className='border border-gray-200 shadow-md bg-linear-to-tr from-gray-300 via-gray-100 to-white rounded-full absolute -bottom-6 -left-6 size-35'/>
-         <div className='border border-gray-200 shadow-md bg-linear-to-tr from-gray-300 via-gray-100 to-white rounded-full absolute -bottom-15 -left-15 size-35'/>
-         <div className='border border-gray-200 shadow-md bg-linear-to-tr from-white via-gray-100 to-gray-300 rounded-full absolute -top-10 -right-10 size-35'/>
+         <div className='border -z-10 border-gray-200 shadow-md bg-linear-to-tr from-gray-300 via-gray-100 to-white rounded-full absolute -bottom-6 -left-6 size-35'/>
+         <div className='border -z-10 border-gray-200 shadow-md bg-linear-to-tr from-gray-300 via-gray-100 to-white rounded-full absolute -bottom-15 -left-15 size-35'/>
+         <div className='border -z-10 border-gray-200 shadow-md bg-linear-to-tr from-white via-gray-100 to-gray-300 rounded-full absolute -top-10 -right-10 size-35'/>
         </div>
         <WorkspaceOverview />
       </section>
