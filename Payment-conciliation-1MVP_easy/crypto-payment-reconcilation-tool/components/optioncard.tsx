@@ -63,7 +63,7 @@ export default function Optioncard({ selectedValue, onChange, options, placehold
         `}
       >
         <span className={`truncate ${selectedOption ? 'text-gray-900' : 'text-gray-400'}`}>
-          {selectedOption?.value || placeholder}
+          {selectedOption?.label || placeholder}
         </span>
         <ChevronDown
           size={17}

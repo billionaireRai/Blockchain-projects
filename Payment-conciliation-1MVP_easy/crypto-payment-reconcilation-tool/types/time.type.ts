@@ -1,0 +1,1 @@
+export type TimeDurationType = 'LAST_24_HOURS' | 'LAST_7_DAYS' | 'LAST_30_DAYS' | 'LAST_90_DAYS' | 'LAST_6_MONTHS' | 'LAST_12_MONTHS' | 'ALL_TIME';

@@ -6,7 +6,7 @@ import React,{ useState } from "react";
 import { useForm } from "react-hook-form";
 import { scrollTo } from "@/lib/autoscroll.utils";
 import { ArrowUpRight, MessageSquare, BriefcaseBusiness, Handshake, Lightbulb, Mail, Send, Sparkles, Clock3, ShieldCheck, Code2, ChevronDown, ArrowRightCircleIcon, MessagesSquareIcon } from "lucide-react";
-import Optioncard,{ OptionType } from "@/components/optioncard";
+import Optioncard,{ OptionType } from "@/components/Optioncard";
 import { emailRegex } from "@/lib/regex.utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 

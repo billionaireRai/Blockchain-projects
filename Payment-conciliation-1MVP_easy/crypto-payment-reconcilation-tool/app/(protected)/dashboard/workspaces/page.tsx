@@ -6,8 +6,9 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { CustomImageType } from '@/types/customicon.type';
 import ReactTooltip from '@/components/Tooltip';
+import { WorkspaceOverview } from '@/components/wspoverview';
 import { WorkspaceCardProps , WorkspaceSortType } from '@/types/workspace.type';
-import { Wallet, ArrowLeftRight, FileText, ShieldCheck, BlocksIcon, Search, ChevronsUpDownIcon, ChevronDownCircle, Grid2X2, List, MonitorCogIcon } from 'lucide-react';
+import { Wallet, ArrowLeftRight, FileText, ShieldCheck, BlocksIcon, Search, Grid2X2, Grid3X3, Grid3x2, PlusCircleIcon, ArrowRightCircleIcon } from 'lucide-react';
 import Wspteams from '@/public/images/wspteams.png';
 import Phantom from '@/public/images/phantom-logo.png';
 import Tangem from '@/public/images/tangem-logo.png';
@@ -15,7 +16,7 @@ import Metamask from '@/public/images/metamask-logo.png';
 import WorkspaceCard from '@/components/Workspacecard';
 import { useSearchParams } from 'next/navigation';
 import { ConvertToUrlConvention } from '@/lib/string.utils';
-import Optioncard from '@/components/optioncard';
+import Optioncard from '@/components/Optioncard';
 import { keyValuePair } from '@/types/keyvalue.type';
 
 export default function WorkspaceList() {
@@ -231,7 +232,7 @@ const Tabs:keyValuePair[] = [
 const size:number = 6 ;
 const [Page, setPage] = useState<number>(1); 
 const searchParams = useSearchParams() ; // initializing search params hook... 
-const [DisplayFormat, setDisplayFormat] = useState< 'system' | 'grid' | 'flex' >('system')
+const [DisplayFormat, setDisplayFormat] = useState< 'grid2*2' | 'Horizontal-grid' | 'grid3*3' >('grid3*3')
 const [Loading, setLoading] = useState<boolean>(false);
 const [SearchQuery, setSearchQuery] = useState<string>('');
 const [ActiveTab, setActiveTab] = useState<keyValuePair>({ label:'ALL', value:'all' });
@@ -255,7 +256,7 @@ useEffect(() => {
 
   return (
     <div className='TOPCONTAINER font-rubik flex flex-col gap-6 p-1 m-1 rounded-lg'>
-      <header className='HEADERCARD h-fit rounded-xl mx-2 p-3 flex flex-col-reverse md:flex-row gap-1 items-start justify-center lg:items-center lg:justify-center bg-linear-to-tr from-zinc-200/40 via-zinc-50 to-white'>
+      <header className='HEADERCARD h-fit rounded-xl mx-2 p-3 flex flex-col-reverse md:flex-row gap-1 items-start justify-center lg:items-center lg:justify-center bg-linear-to-tr from-zinc-200/10 via-zinc-50 to-white'>
         <div className='flex-2 flex flex-col items-start gap-2 h-full rounded-xl p-3'>
           <div className='bg-white flex items-center justify-between font-semibold w-fit py-2 px-3 gap-3 text-sm rounded-full'>
             <BlocksIcon size={20} strokeWidth={2.5} />
@@ -285,6 +286,31 @@ useEffect(() => {
           </span>
         </div>
       </header>
+      <section className='flex flex-col w-full md:flex-row md:items-center justify-start gap-2 rounded-xl h-90 mx-2 p-2' >
+        <div className='relative border-2 border-gray-400 overflow-hidden border-dashed rounded-xl flex-1 flex flex-col items-center justify-center gap-3 h-full p-2'>
+          <div className='flex flex-col items-center justify-center rounded-xl'>
+            <div className='w-fit rounded-full flex md:flex-col flex-row items-center justify-center gap-2 p-2
+            '>
+              <motion.span 
+               animate={{ scale:[1,1.2,1.3,1.2,1] }}
+               transition={{ duration: 2 , repeat: Infinity, repeatType: "loop", ease: "easeInOut", delay: 0.5 }}
+               className='rounded-full group-hover:animate-none p-1.5'>
+                <PlusCircleIcon size={40} />
+              </motion.span>
+              <span className='font-bold text-lg md:text-xl'>Create New Workspace</span>
+            </div>
+            <p className='text-sm text-gray-500 rounded-xl text-center p-1 mx-3 max-w-sm'>Start a new workspace for a new project , client or business unit...</p>
+          </div>
+          <button type="button" className='bg-black cursor-pointer shadow-md text-sm hover:shadow-xl transition-all duration-200 hover:scale-103 text-white w-fit rounded-full flex py-2 px-4 gap-2 items-center justify-center'>
+            <span>Create Workspace</span>
+            <span><ArrowRightCircleIcon size={20} /></span>
+          </button>
+         <div className='border border-gray-200 shadow-md bg-linear-to-tr from-gray-300 via-gray-100 to-white rounded-full absolute -bottom-6 -left-6 size-35'/>
+         <div className='border border-gray-200 shadow-md bg-linear-to-tr from-gray-300 via-gray-100 to-white rounded-full absolute -bottom-15 -left-15 size-35'/>
+         <div className='border border-gray-200 shadow-md bg-linear-to-tr from-white via-gray-100 to-gray-300 rounded-full absolute -top-10 -right-10 size-35'/>
+        </div>
+        <WorkspaceOverview />
+      </section>
       <main className='MAINSECTION flex flex-col gap-2 rounded-xl p-1'>
         <nav className='flex flex-col lg:flex-row w-full gap-2 items-center rounded-full p-1'>
           <ul className='relative lg:flex-1 w-full min-w-0 rounded-full group p-1 flex items-center justify-start'>
@@ -312,24 +338,24 @@ useEffect(() => {
             <div className='flex items-center justify-center gap-1 shadow-lg rounded-xl p-1'>
               <span 
               data-tooltip-id="wsp-render-format" 
-              data-tooltip-content='System Prefered Display'
-              onClick={() => setDisplayFormat('system') } 
-              className={`rounded-xl hover:bg-gray-100 cursor-pointer p-2 ${DisplayFormat === 'system' && 'bg-black text-white hover:bg-gray-950'}`}>
-                <MonitorCogIcon size={20} strokeWidth='2.5' />
-              </span>
-              <span 
-              data-tooltip-id="wsp-render-format" 
-              data-tooltip-content='Grid Display' 
-              onClick={() => setDisplayFormat('grid') }
-              className={`rounded-xl hover:bg-gray-100 cursor-pointer p-2 ${DisplayFormat === 'grid' && 'bg-black text-white hover:bg-gray-950'}`}>
+              data-tooltip-content='Small Grid Display' 
+              onClick={() => setDisplayFormat('grid2*2') }
+              className={`rounded-xl hover:bg-gray-100 cursor-pointer p-2 ${DisplayFormat === 'grid2*2' && 'bg-black text-white hover:bg-gray-950'}`}>
                 <Grid2X2 size={20} strokeWidth='2.5' />
               </span>
               <span 
               data-tooltip-id="wsp-render-format" 
-              data-tooltip-content='Flex Display'
-              onClick={() => setDisplayFormat('flex') }
-              className={`rounded-xl hover:bg-gray-100 cursor-pointer p-2 ${DisplayFormat === 'flex' && 'bg-black text-white hover:bg-gray-950'}`}>
-                <List size={20} strokeWidth='2.5' />
+              data-tooltip-content='Horizontal Grid Display' 
+              onClick={() => setDisplayFormat('Horizontal-grid') }
+              className={`rounded-xl hover:bg-gray-100 cursor-pointer p-2 ${DisplayFormat === 'Horizontal-grid' && 'bg-black text-white hover:bg-gray-950'}`}>
+                <Grid3x2 size={20} strokeWidth='2.5' />
+              </span>
+              <span 
+              data-tooltip-id="wsp-render-format" 
+              data-tooltip-content='Large Flex Display'
+              onClick={() => setDisplayFormat('grid3*3') }
+              className={`rounded-xl hover:bg-gray-100 cursor-pointer p-2 ${DisplayFormat === 'grid3*3' && 'bg-black text-white hover:bg-gray-950'}`}>
+                <Grid3X3 size={20} strokeWidth='2.5' />
               </span>
               <ReactTooltip id="wsp-render-format" place="bottom" offset={12} delayHide={2} />
             </div>
@@ -341,7 +367,7 @@ useEffect(() => {
           </ul>
         </nav>
       </main>
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2 p-2 rounded-lg">
+      <div className={`${DisplayFormat === 'Horizontal-grid' ? 'grid grid-cols-3 grid-rows-2' : DisplayFormat === 'grid2*2' ? 'grid grid-cols-2 grid-rows-2' : 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3' } gap-2 p-2 rounded-lg`} >
         {Workspaces.map((wsp,index) => (
           <WorkspaceCard key={index + 1} {...wsp} />
         ))}

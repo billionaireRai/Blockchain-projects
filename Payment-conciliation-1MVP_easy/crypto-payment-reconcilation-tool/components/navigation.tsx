@@ -107,8 +107,8 @@ if (pathNotAllowed.some((p) =>  currentpath.startsWith(p))) return null ;
 
   return (
     <>
-     <div className="fixed top-1 w-full z-20 rounded-2xl px-2 bg-tr ashadow-md">
-      <div className="relative flex items-center justify-between rounded-full backdrop-blur-sm font-rubik p-1">
+     <div className="fixed w-full z-20 rounded-xl px-2">
+      <div className="relative flex items-center justify-between rounded-xl bg-white font-rubik p-1">
         <section className="rounded-full shrink-0 p-2" >
           <Image src={logo} alt="paylume.logo" height={150} width={150} className=" rounded-full hidden md:block" />
           <Image src={Icon} alt="paylume.logo" height={40} width={40} className=" rounded-full md:hidden" />
