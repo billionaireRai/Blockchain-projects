@@ -4,12 +4,12 @@ import React,{ useState , useEffect , useMemo } from 'react'
 import { TimeDurationType } from '@/types/time.type'
 import Optioncard from './Optioncard';
 import { LineChart, chartsTooltipClasses } from "@mui/x-charts";
-import { ChartNoAxesCombined, Layers, CheckCircle2, Archive, Users, TrendingUp, TrendingUpIcon } from "lucide-react";
+import { ChartNoAxesCombined, Layers, CheckCircle2, Archive, Users, TrendingUp, TrendingUpIcon, ActivityIcon } from "lucide-react";
 import { keyValuePair } from '@/types/keyvalue.type';
 
 export function WorkspaceOverview () {
-  const [Loading, setLoading] = useState<boolean>(false);
-  const [ActiveDuration, setActiveDuration]  = useState<keyValuePair>({ label: 'Last 30 Days', value: 'LAST_30_DAYS' });
+const [Loading, setLoading] = useState<boolean>(false);
+const [ActiveDuration, setActiveDuration]  = useState<keyValuePair>({ label: 'Last 30 Days', value: 'LAST_30_DAYS' });
 
 const TimeDuration: { label: string; value: TimeDurationType }[] = [
   { label: 'Last 24 Hours', value: 'LAST_24_HOURS' },
@@ -25,7 +25,7 @@ const overviewStats = [
   {
     label: "Total Workspaces",
     value: "3",
-    change: "+1",
+    change: "-1",
     icon: Layers,
     type: "default",
   },
@@ -39,41 +39,66 @@ const overviewStats = [
   {
     label: "Archived",
     value: "1",
-    change: "+0",
+    change: "-1",
     icon: Archive,
     type: "default",
   },
   {
     label: "Total Members",
     value: "8",
-    change: "+2",
+    change: "+5",
     icon: Users,
     type: "default",
   },
 ];
 
 // getting the stats card data...
-const getWorkspaceTrend = (duration:keyValuePair) => {
-  const selected = String(duration ?? "").toLowerCase();
+const WorkspaceTrends: Record<TimeDurationType, { labels: string[] , values: number[] }> = {
+  // Last 24 Hours — 3-hour intervals
+  LAST_24_HOURS: {
+    labels: ["-24h", "-21h", "-18h", "-15h", "-12h", "-9h", "-6h", "-3h", "Now"],
+    values: [8, 12, 10, 18, 15, 23, 19, 28, 32],
+  },
 
-  if (selected.includes("7") || selected.includes("week")) {
-    return {
-      labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-      values: [12, 18, 15, 24, 20, 29, 35],
-    };
-  }
+  // Last 7 Days — daily
+  LAST_7_DAYS: {
+    labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    values: [12, 18, 15, 24, 20, 29, 35],
+  },
 
-  if (selected.includes("90") || selected.includes("quarter")) {
-    return {
-      labels: ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10"],
-      values: [12, 20, 17, 28, 24, 35, 29, 42, 37, 49],
-    };
-  }
-
-  return {
+  // Last 30 Days — every 3 days
+  LAST_30_DAYS: {
     labels: ["01", "04", "07", "10", "13", "16", "19", "22", "25", "30"],
     values: [14, 22, 19, 31, 27, 25, 36, 43, 34, 48],
-  };
+  },
+
+  // Last 90 Days — weekly
+  LAST_90_DAYS: {
+    labels: ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12", "W13"],
+    values: [12, 20, 17, 28, 24, 35, 29, 42, 37, 49, 44, 56, 62],
+  },
+
+  // Last 6 Months — monthly
+  LAST_6_MONTHS: {
+    labels: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    values: [35, 42, 38, 55, 49, 68],
+  },
+
+  // Last 12 Months — monthly
+  LAST_12_MONTHS: {
+    labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    values: [20, 25, 22, 31, 35, 29, 40, 44, 38, 51, 58, 68],
+  },
+
+  // All Time — yearly
+  ALL_TIME: {
+    labels: ["2021", "2022", "2023", "2024", "2025", "2026"],
+    values: [5, 12, 24, 38, 55, 82],
+  },
+};
+
+const getWorkspaceTrend = (duration: keyValuePair) : { labels: string[] , values: number[] } => {
+  return WorkspaceTrends[duration.value as TimeDurationType];
 };
 
 const chartData = useMemo(() => getWorkspaceTrend(ActiveDuration),[ActiveDuration]);
@@ -93,7 +118,7 @@ return (
         <ChartNoAxesCombined
           size={30}
           strokeWidth={2}
-          className="shrink-0 text-black"
+          className="shrink-0 text-gray-800"
         />
         <h2 className="truncate text-base font-bold tracking-tight text-gray-800 md:text-xl">
           Workspace Overview
@@ -124,9 +149,9 @@ return (
               <div className={`
                 flex size-9 shrink-0 items-center justify-center rounded-xl md:size-11
                 ${
-                  stat.type
-                    ? "bg-[#f7fffb] text-[#078A45]"
-                    : "bg-white text-[#17181B]"
+                  stat.change.startsWith('+')
+                    ? "bg-green-50 text-green-500"
+                    : "bg-red-50 text-red-500"
                 }
               `}>
                 <Icon size={21} strokeWidth={2.1} />
@@ -142,9 +167,9 @@ return (
                 ">
                   {stat.label}
                 </p>
-                <div className="mt-1 flex items-center gap-1 text-[10px] font-semibold text-[#078A45]
-                ">
-                  <TrendingUp size={12} strokeWidth={2.5} />
+                <div className={`mt-1 w-fit py-1 px-3 rounded-full flex items-center gap-1 text-[10px] font-semibold text-[#078A45] 
+                  ${stat.change.startsWith('+') ? "bg-green-50 text-green-500" : "bg-red-50 text-red-500"}`}>
+                  <ActivityIcon size={14} strokeWidth={2.5} />
                   <span>{stat.change}</span>
                 </div>
               </div>
@@ -152,7 +177,6 @@ return (
           );
         })}
       </section>
-
 
       {/* ANALYTICS GRAPH */}
       <section className="relative h-full w-full flex-1 rounded-xl">
@@ -164,10 +188,10 @@ return (
 
         {/* CHART */}
         <LineChart
-          height={180}
+          height={250}
           width={900}
-          xAxis={[{ data: chartData.labels, scaleType: "linear", disableLine: true, disableTicks: true }]}
-          yAxis={[{min: 0, disableLine: true, disableTicks: true }]}
+          xAxis={[{ data: chartData.labels, scaleType: "point", disableLine: true, disableTicks: true }]}
+          yAxis={[{ min: 0 , disableLine: true, disableTicks: true }]}
 
           series={[
             {

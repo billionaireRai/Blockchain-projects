@@ -76,7 +76,7 @@ export default function WorkspaceCard({ id, name, iconimg, description, status, 
   usePopClose(OpenOptions,setOpenOptions,controlRef) 
 
   return (
-    <article className="group w-full rounded-2xl border border-gray-200 bg-white font-rubik shadow-lg transition-all duration-200 ease-out hover:-translate-y-1 hover:border-blue-200 hover:shadow-2xl hover:shadow-gray-200/60"
+    <article className="group w-full max-w-fit rounded-2xl border border-gray-200 bg-white font-rubik shadow-lg transition-all duration-200 ease-out hover:-translate-y-1 hover:border-blue-200 hover:shadow-2xl hover:shadow-gray-200/60"
     >
       {/* HEADER */}
       <div className="flex items-start gap-4 px-5 pt-5">
