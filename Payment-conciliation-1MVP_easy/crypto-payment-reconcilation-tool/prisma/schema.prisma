@@ -52,6 +52,7 @@ enum WalletStatus {
   INACTIVE
   SUSPENDED
   ARCHIVED
+  DELETED
 }
 
 enum WalletRoles {
@@ -93,6 +94,7 @@ enum WorkspaceStatus {
   ACTIVE
   INACTIVE
   SUSPENDED
+  ARCHIVED
   DELETED
 }
 
@@ -348,15 +350,16 @@ model Wallets {
   workspaceId String
   address     String
   status      WalletStatus @default(ACTIVE)
+  default     Boolean      @default(false)
 
-  label      String
-  walletRole WalletRoles @default(DEPOSIT)
+  label       String
+  walletRole  WalletRoles @default(DEPOSIT)
 
-  networkId String
-  network   Networks? @relation(fields: [networkId], references: [recordId])
+  networkId   String
+  network     Networks? @relation(fields: [networkId], references: [recordId])
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   @@unique([workspaceId, address, networkId])
 }
@@ -426,10 +429,11 @@ model Reconciliations {
 model Workspaces {
   recordId String @id @default("wsp_`${uuid()}`")
 
-  name String @unique
+  name String     @unique
   slug String
 
-  status WorkspaceStatus @default(ACTIVE)
+  status WorkspaceStatus   @default(ACTIVE)
+  default     Boolean      @default(false)
 
   embedding Unsupported("vector(1536)")?
 

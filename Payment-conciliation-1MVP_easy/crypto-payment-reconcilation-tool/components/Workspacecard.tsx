@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { ReadableDateFormat } from '@/lib/date.utils';
 import usePopClose from '@/hooks/usePopClose';
 import { motion } from 'framer-motion';
-import { Activity, Building2, CalendarClock, FolderOpenIcon, MoreVertical , Pencil, Users, Settings2, Copy, Archive, Trash2 } from 'lucide-react';
+import { Activity, CalendarClock, FolderOpenIcon , Pencil, Copy, Archive, MoreHorizontalIcon, Trash2Icon, Pin, RefreshCw, ShieldCheck } from 'lucide-react';
 import { WorkspaceStatus , WorkspaceCardProps  } from '@/types/workspace.type';
 import { PopOptionTypes } from '@/types/option.type';
 import { toast } from 'react-toastify';
@@ -22,42 +22,95 @@ const statusStyles: Record<WorkspaceStatus, string> = {
 
 
 export default function WorkspaceCard({ id, name, iconimg, description, status, memberCount, members = [], createdAt, metrics = [] }: WorkspaceCardProps) {
+  const controlRef = useRef<HTMLDivElement>(null);
   const visibleMembers = members.slice(0,3); // showing there avatar...
   const remainingMembers = Math.max(memberCount - visibleMembers.length,0); // other members...
-  const controlRef = useRef<HTMLDivElement>(null);
+  const [copied, setcopied] = useState<boolean>(false);
+  const [Archived, setArchived] = useState<boolean>(false);
+  const [Default, setDefault] = useState<boolean>(false);
   const [OpenOptions, setOpenOptions] = useState<boolean>(false);
+
+  async function CopyId() {
+    
+  }
+
+  async function HandleArchiveToggle() {
+    
+  }
+
+  async function HandleViewDetails() {
+    
+  }
+
+  async function HandleDeleteWallet() {
+    
+  }
+
+  async function HandleEditWorkspace() {
+    
+  }
+
+  async function HandleSetDefault() {
+    
+  }
+
+  async function HandleRefreshBalance() {
+    
+  }
+
+  async function HandleManagePermissions() {
+    
+  }
   const ControlOptions: PopOptionTypes[] = [
-  {
-    icon: <Pencil size={18} />,
-    label: 'Edit workspace',
-    value: 'edit',
-  },
-  {
-    icon: <Users size={18} />,
-    label: 'Manage members',
-    value: 'members',
-  },
-  {
-    icon: <Settings2 size={18} />,
-    label: 'Workspace settings',
-    value: 'settings',
-  },
-  {
-    icon: <Copy size={18} />,
-    label: 'Copy workspace ID',
-    value: 'copy_id',
-  },
-  {
-    icon: <Archive size={18} />,
-    label: 'Archive workspace',
-    value: 'archive',
-  },
-  {
-    icon: <Trash2 size={18} />,
-    label: 'Delete workspace',
-    value: 'delete',
-  },
-]; 
+    {
+      icon: <Pencil size={18} />,
+      label: 'Edit workspace',
+      value: 'edit',
+      onhandle:HandleEditWorkspace
+    },
+    {
+      icon: <Copy size={18} />,
+      label: copied ? "Workspace Id copied" : "Copy workspace Id",
+      value: "copy",
+      onhandle: CopyId,
+    },
+    {
+      icon: <Pin size={18} />,
+      label: "Set as default workspace",
+      value: "default",
+      onhandle: HandleSetDefault,
+    },
+    {
+      icon: <RefreshCw size={18} />,
+      label: "Refresh workspace",
+      value: "refresh",
+      onhandle: HandleRefreshBalance,
+    },
+    {
+      icon: <ShieldCheck size={18} />,
+      label: "workspace settings",
+      value: "permissions",
+      onhandle: HandleManagePermissions,
+    },
+    {
+      icon: <Archive size={18} />,
+      label: Archived ? "Remove archive workspace" : "Archive workspace",
+      value: "archive",
+      onhandle: HandleArchiveToggle,
+    },
+    {
+      icon: <FolderOpenIcon size={18} />,
+      label: "Open workspace",
+      value: "open",
+      onhandle: HandleViewDetails,
+    },
+    {
+      icon: <Trash2Icon size={18} />,
+      label: "Delete workspace",
+      value: "delete",
+      onhandle: HandleDeleteWallet,
+    },
+  ];
 
   const formattedDate = ReadableDateFormat(createdAt); // redale date formating...
 
@@ -76,7 +129,7 @@ export default function WorkspaceCard({ id, name, iconimg, description, status, 
   usePopClose(OpenOptions,setOpenOptions,controlRef) 
 
   return (
-    <article className="group w-full max-w-fit rounded-2xl border border-gray-200 bg-white font-rubik shadow-lg transition-all duration-200 ease-out hover:-translate-y-1 hover:border-blue-200 hover:shadow-2xl hover:shadow-gray-200/60"
+    <article className="group w-full max-w-fit rounded-2xl border border-gray-200 bg-white font-rubik shadow-lg transition-all duration-200 ease-out hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-gray-200/60"
     >
       {/* HEADER */}
       <div className="flex items-start gap-4 px-5 pt-5">
@@ -98,7 +151,7 @@ export default function WorkspaceCard({ id, name, iconimg, description, status, 
                 <Copy size={15} />
             </div>
             {/* STATUS */}
-            <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium capitalize ${statusStyles[status]}`}>
+            <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold capitalize ${statusStyles[status]}`}>
               <span className={` size-1.5 rounded-full ${status === 'ACTIVE' ? 'bg-emerald-500' : status === 'INACTIVE' ? 'bg-amber-500': status === 'SUSPENDED' ? 'bg-gray-400' : 'bg-red-600' } `} />
               {status}
             </span>
@@ -111,9 +164,9 @@ export default function WorkspaceCard({ id, name, iconimg, description, status, 
           <button
             type="button"
             onClick={() => setOpenOptions(true)}
-            className="flex size-9 shrink-0 items-center justify-center rounded-xl cursor-pointer text-gray-400 hover:bg-gray-100 hover:text-gray-800 transition-transform duration-200 active:scale-90"
+            className="flex size-9 shrink-0 items-center justify-center rounded-xl cursor-pointer text-gray-400 hover:bg-gray-100 hover:text-gray-800"
           >
-            <MoreVertical size={19} />
+            <MoreHorizontalIcon size={19} />
           </button>
             {OpenOptions && (
               <motion.div ref={controlRef} 
@@ -122,15 +175,13 @@ export default function WorkspaceCard({ id, name, iconimg, description, status, 
                 exit={{ opacity: 0, scale: 0.96, y: -5 }}
                 transition={{ type: 'spring', stiffness:400, damping: 28 }}
                 style={{ transformOrigin: 'top right' }}
-                className='absolute border border-gray-300 shadow-lg top-0 right-0 flex flex-col items-center p-1 bg-white rounded-xl h-fit w-50 max-w-70'>
+                className='absolute border border-gray-200 bg-white shadow-lg top-0 right-0 flex flex-col items-center p-2 rounded-xl h-fit w-60 max-w-70'>
                 {ControlOptions.map((control,index) => (
-                  <motion.div key={index}
+                  <motion.div key={index} 
                    initial={{ opacity: 0, x: 6 }}
                    animate={{ opacity: 1, x: 0 }}
                    transition={{ duration: 0.18, delay: index * 0.035, ease: 'easeOut' }}
-                   whileHover={{ x: 2, backgroundColor: '#f5f3ff' }}
-                   whileTap={{ scale: 0.98 }}
-                   className='flex items-center gap-2 text-sm p-2 rounded-xl cursor-pointer justify-start w-full' >
+                   className={`flex items-center gap-2 text-sm p-2 rounded-xl hover:bg-gray-50 cursor-pointer justify-start w-full ${control.value === 'delete' && 'text-red-500 transition hover:bg-red-100' }`} >
                     <span>{control.icon}</span>
                     <span>{control.label}</span>
                   </motion.div>

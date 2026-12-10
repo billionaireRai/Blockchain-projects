@@ -19,4 +19,4 @@ const usePopClose = (state: boolean , setter: (value: boolean) => void , ref: Re
   }, [state, setter, ref])
 }
 
-export default usePopClose
+export default usePopClose ;

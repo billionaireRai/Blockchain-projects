@@ -13,9 +13,11 @@ import Wspteams from '@/public/images/wspteams.png';
 import Phantom from '@/public/images/phantom-logo.png';
 import Tangem from '@/public/images/tangem-logo.png';
 import Metamask from '@/public/images/metamask-logo.png';
+import Ethereum from '@/public/images/ethereum.png';
+import Bitcoin from '@/public/images/bitcoin.png';
+import Tether from '@/public/images/tether.png';
 import WorkspaceCard from '@/components/Workspacecard';
 import { useSearchParams } from 'next/navigation';
-import { ConvertToUrlConvention } from '@/lib/string.utils';
 import Optioncard from '@/components/Optioncard';
 import { keyValuePair } from '@/types/keyvalue.type';
 import WorkspaceLoader from '@/components/Wsploader';
@@ -259,8 +261,43 @@ useEffect(() => {
 
   return (
     <div className='TOPCONTAINER font-rubik flex flex-col gap-6 p-1 m-1 rounded-lg'>
-      <WalletCard name='Personal Wallet' address='0x...1223455' status='ARCHIVED' />
-      <header className='HEADERCARD h-fit rounded-xl mx-2 p-3 flex flex-col-reverse md:flex-row gap-1 items-start justify-center lg:items-center lg:justify-center bg-linear-to-tr from-zinc-200/30 via-zinc-50 to-white'>
+      <WalletCard
+        name="Personal Wallet"
+        status="ACTIVE"
+        address="0x84A7...9F2e"
+        balance="$12,428.50"
+        network="Ethereum Mainnet"
+        transactionCount={128}
+        isArchived={true}
+        isDefault={true}
+        assets={[
+          {
+            name: "Ethereum",
+            symbol: "ETH",
+            icon:Ethereum,
+            amount: "0.842",
+            value: "$2,724.32",
+            change: "+8.4%",
+          },
+          {
+            name: "Tether",
+            symbol: "USDT",
+            icon:Tether,
+            amount: "1,200",
+            value: "$1,200.00",
+            change: "+0.1%",
+          },
+          {
+            name: "Bitcoin",
+            symbol: "BTC",
+            icon:Bitcoin,
+            amount: "0.021",
+            value: "$1,245.18",
+            change: "+6.7%",
+          },
+        ]}
+      />
+      <header className='HEADERCARD h-fit rounded-xl mx-2 p-3 flex flex-col-reverse md:flex-row gap-1 items-start justify-center lg:items-center lg:justify-center bg-linear-to-tr from-zinc-200/20 via-zinc-50 to-white'>
         <div className='flex-2 flex flex-col items-start gap-2 h-full rounded-xl p-3'>
           <div className='bg-white flex items-center justify-between font-semibold w-fit py-2 px-3 gap-3 text-sm rounded-full'>
             <BlocksIcon size={20} strokeWidth={2.5} />

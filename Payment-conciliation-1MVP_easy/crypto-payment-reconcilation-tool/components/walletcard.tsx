@@ -1,25 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import {
-  Wallet,
-  Copy,
-  Check,
-  MoreHorizontal,
-  ExternalLink,
-  ArrowUpRight,
-  ArrowDownLeft,
-  Coins,
-  Activity,
-  ShieldCheck,
-  Archive,
-  Unplug,
-  Eye,
-  EyeOff,
-  Network,
-} from "lucide-react";
-
-import { WalletStatus , WalletCardProps ,  } from "@/types/wallet.type";
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { Copy, Check, MoreHorizontal, ExternalLink, ArrowUpRight, ArrowDownLeft, Coins, Activity, Archive, Eye, EyeOff, Network, Trash2Icon, ExternalLinkIcon ,Pencil, Pin, RefreshCw, ArrowLeftRight, ShieldCheck } from "lucide-react";
+import { WalletStatus , WalletCardProps  } from "@/types/wallet.type";
+import Image from "next/image";
+import { toast } from "react-toastify";
+import usePopClose from "@/hooks/usePopClose";
+import { PopOptionTypes } from "@/types/option.type";
 
 const statusStyles: Record<WalletStatus, string> = {
   ACTIVE: "bg-emerald-50 text-emerald-700 border-emerald-200",
@@ -35,117 +23,150 @@ const statusDotStyles: Record<WalletStatus, string> = {
   ARCHIVED: "bg-orange-400",
 };
 
-export default function WalletCard({
-  name = "Personal Wallet",
-  status = "ARCHIVED",
-  address = "0x...abcdefgh",
-
-  balance,
-  network,
-  transactionCount,
-  assets = [],
-
-  onViewDetails,
-  onSend,
-  onReceive,
-  onArchive,
-  onDisconnect,
-}: WalletCardProps) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [balanceVisible, setBalanceVisible] = useState(true);
-
-  const copyAddress = async () => {
+export default function WalletCard({ name = "Personal Wallet",status = "ARCHIVED", address = "0x...abcdefgh", balance, network, transactionCount, assets = [] ,isArchived=false , isDefault=false }: WalletCardProps) {
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const [copied, setCopied] = useState<boolean>(false);
+  const [Archived, setArchived] = useState<boolean>(isArchived);
+  const [Default, setDefault] = useState<boolean>(isDefault)
+  const [balanceVisible, setBalanceVisible] = useState<boolean>(true);
+  
+  // function for address copying...
+  const CopyAddress = async () => {
     try {
       await navigator.clipboard.writeText(address);
+      toast.success(`Wallet address copied ${address}`)
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      setMenuOpen(false);
+      window.setTimeout(() => setCopied(false), 2500);
     } catch (error) {
       console.error("Unable to copy wallet address:", error);
     }
   };
 
+  // function for Archive wallet...
+  async function HandleArchiveToggle() {
+    
+  }
+
+  async function HandleViewDetails() {
+    
+  }
+
+  async function HandleDeleteWallet() {
+    
+  }
+
+  async function HandleEditName() {
+    
+  }
+
+  async function HandleSetDefault() {
+    
+  }
+
+  async function HandleRefreshBalance() {
+    
+  }
+
+  async function HandleManagePermissions() {
+    
+  }
+  
+  const WalletOptions: PopOptionTypes[] = [
+  {
+    icon: <Copy size={18} />,
+    label: copied ? "Address copied" : "Copy address",
+    value: "copy",
+    onhandle: CopyAddress,
+  },
+  {
+    icon: <Pencil size={18} />,
+    label: "Edit wallet name",
+    value: "edit",
+    onhandle: HandleEditName,
+  },
+  {
+    icon: <Pin size={18} />,
+    label: "Set as default wallet",
+    value: "default",
+    onhandle: HandleSetDefault,
+  },
+  {
+    icon: <RefreshCw size={18} />,
+    label: "Refresh wallet",
+    value: "refresh",
+    onhandle: HandleRefreshBalance,
+  },
+  {
+    icon: <ShieldCheck size={18} />,
+    label: "Manage wallet settings",
+    value: "permissions",
+    onhandle: HandleManagePermissions,
+  },
+  {
+    icon: <Archive size={18} />,
+    label: Archived ? "Remove archive wallet" : "Archive wallet",
+    value: "archive",
+    onhandle: HandleArchiveToggle,
+  },
+  {
+    icon: <ExternalLinkIcon size={18} />,
+    label: "View wallet details",
+    value: "details",
+    onhandle: HandleViewDetails,
+  },
+  {
+    icon: <Trash2Icon size={18} />,
+    label: "Delete wallet",
+    value: "delete",
+    onhandle: HandleDeleteWallet,
+  },
+  ];
+
+  usePopClose(menuOpen,setMenuOpen,menuRef);
+
   return (
-    <div className="
-      relative w-full max-w-[480px]
-      overflow-visible font-rubik
-      rounded-[22px] border border-[#E7E8ED]
-      bg-white shadow-[0_8px_28px_rgba(15,23,42,0.045)]
-      transition-all duration-300
-      hover:-translate-y-1 hover:shadow-xl
+    <div className="w-full max-w-120 font-rubik rounded-2xl border border-gray-200 shadow-lg bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl
     ">
-
       {/* MAIN CARD */}
-      <div className="overflow-hidden rounded-[22px]">
-
+      <div className="rounded-2xl p-1.5">
         {/* HEADER */}
         <header className="flex items-start justify-between gap-3 p-4">
-
-          <div className="flex min-w-0 items-center gap-3">
-
+          <div className="flex min-w-0 items-center gap-2">
             {/* WALLET IMAGE */}
-            <div className="relative flex size-[58px] shrink-0 items-center justify-center rounded-2xl bg-[#F2F2F5] p-2.5">
-              <img
-                src="/images/wallet.png"
-                width={52}
-                height={52}
-                alt="Wallet"
-                className="size-full rounded-xl object-cover"
-              />
-
-              <span className={`
-                absolute bottom-1.5 right-1.5
-                size-3 rounded-full border-2 border-white
-                ${statusDotStyles[status]}
-              `} />
+            <div className="relative flex size-14.5 shrink-0 items-center justify-center rounded-full bg-gray-100 p-3">
+              <Image src="/images/wallet.png" width={52} height={52} alt="Wallet" className="size-full rounded-xl object-cover" />
+              <span className={`absolute bottom-2.5 right-2 size-3 rounded-full border-2 border-white ${statusDotStyles[status]}`} />
             </div>
-
             {/* WALLET DETAILS */}
-            <div className="min-w-0 flex-1">
-
+            <div className="min-w-0 flex flex-col rounded-xl">
               <div className="flex flex-wrap items-center gap-2">
-
-                <h3 className="truncate text-base font-bold tracking-tight text-[#17181B]">
-                  {name}
-                </h3>
-
-                <span className={`
-                  inline-flex shrink-0 items-center gap-1.5
-                  rounded-full border px-2 py-1
-                  text-[9px] font-semibold
-                  ${statusStyles[status]}
-                `}>
+                <span className="truncate text-lg font-bold tracking-tight text-gray-900">{name}</span>
+                <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-1 text-xs font-semibold
+                  ${statusStyles[status]}`}>
                   <span className={`size-1.5 rounded-full ${statusDotStyles[status]}`} />
                   {status}
                 </span>
-
               </div>
-
               {/* ADDRESS */}
               <div className="mt-1.5 flex min-w-0 items-center gap-2">
-
-                <p className="truncate text-xs text-[#858791]">
-                  {address}
-                </p>
-
                 <button
                   type="button"
-                  onClick={copyAddress}
+                  onClick={CopyAddress}
                   title="Copy wallet address"
                   aria-label="Copy wallet address"
-                  className="shrink-0 text-[#858791] transition hover:text-black"
+                  className="shrink-0 text-gray-400 flex items-center justify-center gap-1.5 py-1 px-2 rounded-full cursor-pointer transition hover:text-gray-500 hover:bg-gray-50"
                 >
+                <p className="truncate text-xs">{address}</p>
                   {copied ? (
-                    <Check size={14} className="text-emerald-600" />
+                    <Check size={20} className="text-emerald-500 font-semibold p-1 rounded-full bg-emerald-50 border border-emerald-500" />
                   ) : (
                     <Copy size={14} />
                   )}
                 </button>
-
               </div>
-
             </div>
-
           </div>
 
           {/* MENU CONTROLLER */}
@@ -153,85 +174,72 @@ export default function WalletCard({
             type="button"
             aria-label="Wallet options"
             aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className={`
-              flex size-9 shrink-0 items-center justify-center
-              rounded-xl transition-all
-              ${menuOpen
-                ? "bg-black text-white"
-                : "bg-[#F5F5F7] text-[#555]"
-              }
-              hover:bg-black hover:text-white
-            `}
+            onClick={() => setMenuOpen(true)}
+            className="relative flex size-9 shrink-0 items-center justify-center rounded-xl cursor-pointer hover:bg-gray-100 text-gray-800"
           >
             <MoreHorizontal size={19} />
+             {menuOpen && (
+              <motion.div ref={menuRef} 
+                initial={{ opacity: 0, scale: 0.95, y: -8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }} 
+                exit={{ opacity: 0, scale: 0.96, y: -5 }}
+                transition={{ type: 'spring', stiffness:400, damping: 28 }}
+                style={{ transformOrigin: 'top right' }}
+                className='absolute border border-gray-200 shadow-lg top-0 right-0 flex flex-col items-center p-2 bg-white rounded-xl h-fit w-60 max-w-70'>
+                {WalletOptions.map((control,index) => (
+                  <motion.div 
+                   key={index} 
+                   onClick={control.onhandle}
+                   initial={{ opacity: 0, x: 6 }}
+                   animate={{ opacity: 1, x: 0 }}
+                   transition={{ duration: 0.18, delay: index * 0.035, ease: 'easeOut' }}
+                   className={`flex items-center gap-2 text-sm p-2 rounded-xl hover:bg-gray-50 cursor-pointer justify-start w-full ${control.value === 'delete' && 'text-red-500 transition hover:bg-red-100' }`} >
+                    <span>{control.icon}</span>
+                    <span>{control.label}</span>
+                  </motion.div>
+                ))}
+               </motion.div>
+              )}
           </button>
-
         </header>
 
 
         {/* BALANCE SECTION */}
         <section className="px-4 pb-4">
-
-          <div className="rounded-2xl bg-gradient-to-br from-[#F7F7F9] to-[#F0F0F3] p-4">
-
+          <div className="rounded-2xl bg-linear-to-tr from-zinc-100 to-white p-4">
             <div className="flex items-center justify-between">
-
-              <p className="text-xs font-medium text-[#858791]">
-                Total Wallet Balance
-              </p>
-
+              <span className="text-xs font-medium text-gray-400">Total Wallet Balance</span>
               <button
                 type="button"
                 onClick={() => setBalanceVisible((prev) => !prev)}
-                aria-label={balanceVisible ? "Hide balance" : "Show balance"}
-                className="text-[#858791] transition hover:text-black"
+                className="text-gray-500 cursor-pointer transition duration-200 hover:text-black"
               >
-                {balanceVisible ? (
-                  <Eye size={16} />
-                ) : (
-                  <EyeOff size={16} />
-                )}
+                {balanceVisible ? ( <Eye size={16} /> ) : ( <EyeOff size={16} /> )}
               </button>
-
             </div>
-
-            <h2 className="mt-1 text-[27px] font-extrabold tracking-[-1px] text-[#17181B]">
-              {balanceVisible ? balance ?? "—" : "••••••••"}
+            <h2 className="mt-1 text-2xl font-extrabold text-gray-800">
+              {balanceVisible ? balance ?? "——" : "••••••••"}
             </h2>
-
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-
+            <div className="mt-3 flex flex-wrap items-center justify-between">
               <div className="flex items-center gap-1.5 text-[#777985]">
                 <Network size={14} />
-                <span className="text-[11px] font-medium">
-                  {network || "Network not specified"}
-                </span>
+                <span className="text-[11px] font-medium">{network}</span>
               </div>
-
               <div className="flex items-center gap-1.5 text-[#777985]">
                 <Activity size={14} />
-                <span className="text-[11px] font-medium">
-                  {transactionCount ?? "—"} Transactions
-                </span>
+                <span className="text-[11px] font-medium">{transactionCount ?? "——"} Transactions</span>
               </div>
-
             </div>
-
           </div>
-
         </section>
 
 
         {/* ASSET HOLDINGS */}
         <section className="px-4 pb-4">
-
           <div className="mb-3 flex items-center justify-between">
-
             <h4 className="text-sm font-bold text-[#17181B]">
               Asset Holdings
             </h4>
-
             <span className="text-[10px] font-medium text-[#92949E]">
               {assets.length} Assets
             </span>
@@ -329,10 +337,8 @@ export default function WalletCard({
           border-t border-[#EEEEF1] p-3
         ">
 
-          {onSend && (
             <button
               type="button"
-              onClick={onSend}
               disabled={status !== "ACTIVE"}
               className="
                 flex items-center justify-center gap-2
@@ -346,12 +352,9 @@ export default function WalletCard({
               <ArrowUpRight size={15} />
               Send
             </button>
-          )}
 
-          {onReceive && (
             <button
               type="button"
-              onClick={onReceive}
               disabled={status !== "ACTIVE"}
               className="
                 flex items-center justify-center gap-2
@@ -365,12 +368,9 @@ export default function WalletCard({
               <ArrowDownLeft size={15} />
               Receive
             </button>
-          )}
 
-          {onViewDetails && (
             <button
               type="button"
-              onClick={onViewDetails}
               className="
                 col-span-2 flex items-center justify-center gap-2
                 rounded-xl bg-[#111214] py-2.5
@@ -381,124 +381,8 @@ export default function WalletCard({
               View Wallet Details
               <ExternalLink size={13} />
             </button>
-          )}
-
         </footer>
-
       </div>
-
-
-      {/* WALLET MANAGEMENT POPUP */}
-      {menuOpen && (
-        <>
-          <button
-            type="button"
-            aria-label="Close wallet menu"
-            onClick={() => setMenuOpen(false)}
-            className="fixed inset-0 z-40 cursor-default"
-          />
-
-          <div className="
-            absolute right-3 top-[65px] z-50
-            w-[215px] overflow-hidden
-            rounded-2xl border border-[#E8E8ED]
-            bg-white p-1.5
-            shadow-[0_15px_45px_rgba(0,0,0,0.14)]
-            animate-in fade-in zoom-in-95 duration-150
-          ">
-
-            <div className="px-3 py-2">
-              <p className="text-[9px] font-bold uppercase tracking-[1.2px] text-[#A0A1A8]">
-                Wallet Management
-              </p>
-            </div>
-
-            {/* COPY ADDRESS */}
-            <button
-              type="button"
-              onClick={() => {
-                void copyAddress();
-                setMenuOpen(false);
-              }}
-              className="
-                flex w-full items-center gap-3 rounded-xl
-                px-3 py-2.5 text-left text-xs font-medium
-                text-[#323339] transition hover:bg-[#F4F4F6]
-              "
-            >
-              <Copy size={16} className="text-[#777985]" />
-              {copied ? "Address Copied" : "Copy Address"}
-            </button>
-
-            {onViewDetails && (
-              <button
-                type="button"
-                onClick={() => {
-                  onViewDetails();
-                  setMenuOpen(false);
-                }}
-                className="
-                  flex w-full items-center gap-3 rounded-xl
-                  px-3 py-2.5 text-left text-xs font-medium
-                  text-[#323339] transition hover:bg-[#F4F4F6]
-                "
-              >
-                <ExternalLink size={16} className="text-[#777985]" />
-                View Wallet Details
-              </button>
-            )}
-
-            <div className="my-1.5 border-t border-[#EEEEF1]" />
-
-            {onArchive && (
-              <button
-                type="button"
-                onClick={() => {
-                  onArchive();
-                  setMenuOpen(false);
-                }}
-                className="
-                  flex w-full items-center gap-3 rounded-xl
-                  px-3 py-2.5 text-left text-xs font-medium
-                  text-[#777985] transition hover:bg-[#F4F4F6]
-                "
-              >
-                <Archive size={16} />
-                Archive Wallet
-              </button>
-            )}
-
-            {onDisconnect && (
-              <button
-                type="button"
-                onClick={() => {
-                  onDisconnect();
-                  setMenuOpen(false);
-                }}
-                className="
-                  flex w-full items-center gap-3 rounded-xl
-                  px-3 py-2.5 text-left text-xs font-medium
-                  text-red-500 transition hover:bg-red-50
-                "
-              >
-                <Unplug size={16} />
-                Disconnect Wallet
-              </button>
-            )}
-
-            <div className="my-1.5 border-t border-[#EEEEF1]" />
-
-            <div className="flex items-center gap-2 px-3 py-2">
-              <ShieldCheck size={14} className="text-emerald-600" />
-              <span className="text-[10px] font-medium text-[#92949E]">
-                Wallet security enabled
-              </span>
-            </div>
-
-          </div>
-        </>
-      )}
-
     </div>
   );
 }

@@ -1,8 +1,11 @@
+import { StaticImageData } from "next/image";
+
 export type WalletStatus = 'ACTIVE' | 'INACTIVE' | 'SUSPENDED' | 'ARCHIVED'
 
 type WalletAssetType = {
   name: string;
   symbol: string;
+  icon:StaticImageData;
   amount: string;
   value: string;
   change?: string;
@@ -16,10 +19,6 @@ export interface WalletCardProps  {
   network?: string;
   transactionCount?: number;
   assets?: WalletAssetType[];
-
-  onViewDetails?: () => void;
-  onSend?: () => void;
-  onReceive?: () => void;
-  onArchive?: () => void;
-  onDisconnect?: () => void;
+  isArchived:boolean;
+  isDefault:boolean;
 };
